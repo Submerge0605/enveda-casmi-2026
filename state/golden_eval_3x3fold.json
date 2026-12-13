@@ -1,0 +1,166 @@
+{
+  "Class1_CrossLib": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.8640054945054944,
+      "recall1": 0.7857142857142857,
+      "recall5": 0.9628571428571429,
+      "recall25": 0.9914285714285714,
+      "sec_per_mol": 0.3043
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.8904743589743589,
+      "recall1": 0.824,
+      "recall5": 0.968,
+      "recall25": 1.0
+    }
+  },
+  "Class2_+NPX+IsomerPhys": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.46080088210968356,
+      "recall1": 0.2742857142857143,
+      "recall5": 0.7171428571428572,
+      "recall25": 0.9742857142857143,
+      "sec_per_mol": 0.0532
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.432667351059673,
+      "recall1": 0.236,
+      "recall5": 0.708,
+      "recall25": 0.98
+    }
+  },
+  "Class2_+MultiSpec": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.5939052149997528,
+      "recall1": 0.4085714285714286,
+      "recall5": 0.8457142857142858,
+      "recall25": 0.9828571428571429,
+      "sec_per_mol": 0.0532
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.5645220629044159,
+      "recall1": 0.368,
+      "recall5": 0.836,
+      "recall25": 0.988
+    }
+  },
+  "Class2_+ForwardMS2": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.6646009787598022,
+      "recall1": 0.5,
+      "recall5": 0.8942857142857142,
+      "recall25": 0.9857142857142858,
+      "sec_per_mol": 0.063
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.641712971995325,
+      "recall1": 0.464,
+      "recall5": 0.896,
+      "recall25": 0.992
+    }
+  },
+  "Class2_+MultiSpec+ForwardMS2": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.6884169056900149,
+      "recall1": 0.5314285714285715,
+      "recall5": 0.8914285714285715,
+      "recall25": 0.9857142857142858,
+      "sec_per_mol": 0.0717
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.6681486030309559,
+      "recall1": 0.496,
+      "recall5": 0.892,
+      "recall25": 0.992
+    }
+  },
+  "Class2_SafetyWithClass3On": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.6878534136265229,
+      "recall1": 0.5314285714285715,
+      "recall5": 0.8914285714285715,
+      "recall25": 0.9857142857142858,
+      "sec_per_mol": 0.2545
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.667709714142067,
+      "recall1": 0.496,
+      "recall5": 0.892,
+      "recall25": 0.992
+    }
+  },
+  "Class3_Novel_BiosynthEnum": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.03437570741279181,
+      "recall1": 0.002857142857142857,
+      "recall5": 0.08,
+      "recall25": 0.16,
+      "sec_per_mol": 0.083
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.04595932371124187,
+      "recall1": 0.004,
+      "recall5": 0.112,
+      "recall25": 0.208
+    }
+  },
+  "Class2_+WithinTestNetwork": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.6961380971969208,
+      "recall1": 0.5428571428571428,
+      "recall5": 0.8942857142857142,
+      "recall25": 0.9885714285714285,
+      "sec_per_mol": 0.0,
+      "n_edges": 160
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.6788630330453859,
+      "recall1": 0.512,
+      "recall5": 0.896,
+      "recall25": 0.996
+    }
+  },
+  "Class2_+Network+Collision": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.6961380971969208,
+      "recall1": 0.5428571428571428,
+      "recall5": 0.8942857142857142,
+      "recall25": 0.9885714285714285,
+      "sec_per_mol": 0.0
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.6788630330453859,
+      "recall1": 0.512,
+      "recall5": 0.896,
+      "recall25": 0.996
+    }
+  },
+  "Counterfactual_MassMatchedSwap_Class2": {
+    "all": {
+      "n_molecules": 350.0,
+      "mrr25": 0.3690453572184876,
+      "recall1": 0.19428571428571428,
+      "recall5": 0.5885714285714285,
+      "recall25": 0.88
+    },
+    "true_spectrum_delta_mrr25": 0.31937
+  }
+}

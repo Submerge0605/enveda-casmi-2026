@@ -1,0 +1,33 @@
+# Colab A100 training configuration for custom models
+seed: 42
+precision: "bf16"
+
+multispec_scorer:
+  d_model: 512
+  n_heads: 8
+  n_layers: 6
+  max_peaks: 128
+  max_spectra_per_mol: 8
+  fp_bits: 2048
+  embed_dim: 512
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  epochs: 20
+  temperature: 0.07
+  hard_isomer_neg_ratio: 0.5
+  enveda180_downsample_ratio: 0.25
+  np_sample_weight: 3.0
+  timstof_sample_weight: 2.0
+
+forward_ms2:
+  mz_min: 30.0
+  mz_max: 1200.0
+  bin_width_da: 0.1
+  fp_bits: 2048
+  hidden_dim: 1024
+  n_blocks: 6
+  batch_size: 512
+  lr: 5.0e-4
+  epochs: 25
+  intensity_power: 0.5

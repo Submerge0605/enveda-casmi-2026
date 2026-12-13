@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enveda CASMI 2026 比赛全景复盘报告</title>
+  <style>
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #eff3f8;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --line: #dbe3ee;
+      --line-strong: #c2cfdf;
+      --accent: #0f4c81;
+      --accent-soft: #e6eff8;
+      --teal: #0b7a75;
+      --teal-soft: #e6f5f4;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --neg: #b91c1c;
+      --neg-soft: #fee2e2;
+
+      --font-sans: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+
+      --text-heading: 1.5rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+
+      --radius: 10px;
+      --max-w: 1180px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Scroll Progress Indicator (modern-web-guidance: scroll-progress-indicator) */
+    #scroll-progress {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        @keyframes grow-progress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+        #scroll-progress {
+          animation: grow-progress auto linear;
+          animation-timeline: scroll(root block);
+        }
+      }
+    }
+
+    /* Single-line sticky navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 248, 251, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: 2rem 1.5rem 4.5rem;
+    }
+
+    /* Masthead: opens directly into editorial headline + flagship live chart */
+    .masthead {
+      padding-block-end: 1.75rem;
+      border-bottom: 1px solid var(--line);
+      margin-block-end: 2rem;
+    }
+
+    .masthead h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      line-height: 1.16;
+      letter-spacing: -0.028em;
+      font-weight: 800;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .masthead-sub {
+      margin: 0 0 1.5rem;
+      max-width: 65ch;
+      color: var(--ink-muted);
+      font-size: var(--text-body);
+    }
+
+    /* Metric rail (clean typographic grid with 1px hairlines, zero card-in-card boxes) */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .metric-cell {
+      padding: 1rem 1.25rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-label {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .metric-value.accent {
+      color: var(--accent);
+    }
+
+    .metric-value.teal {
+      color: var(--teal);
+    }
+
+    .metric-note {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    .section {
+      margin-block-end: 3.25rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-block-end: 1.25rem;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: var(--text-heading);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0.35rem 0 0;
+      max-width: 65ch;
+      color: var(--ink-muted);
+      font-size: var(--text-body);
+    }
+
+    /* Analytical plate */
+    .plate {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+    }
+
+    /* Segmented radio toggle (non-button selection control) */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .segmented input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .segmented input:checked + label {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .segmented input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Flagship chart layout */
+    .chart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .inspector {
+      border-left: 1px solid var(--line);
+      padding-left: 1.25rem;
+    }
+
+    .inspector-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 0.25rem;
+    }
+
+    .inspector-score {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1.1;
+      margin: 0.25rem 0;
+    }
+
+    .inspector-delta {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .delta-pos { color: var(--teal); }
+    .delta-neg { color: var(--neg); }
+    .delta-flat { color: var(--ink-muted); }
+
+    .inspector-meta {
+      margin: 0.75rem 0;
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.35rem 0.75rem;
+      font-size: var(--text-sm);
+    }
+
+    .inspector-meta dt {
+      color: var(--ink-muted);
+    }
+
+    .inspector-meta dd {
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .inspector-note {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Two-column analytical grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plate h3 {
+      margin: 0 0 0.35rem;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .plate-sub {
+      margin: 0 0 1rem;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Architecture funnel SVG styling */
+    .funnel-stage {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .funnel-stage:first-of-type {
+      border-top: none;
+      padding-top: 0.25rem;
+    }
+
+    .stage-name {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: var(--text-body);
+    }
+
+    .stage-scale {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .stage-body {
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .stage-body p {
+      margin: 0;
+    }
+
+    /* Horizontal comparison bars */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .bar-name {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bar-stat {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--surface-subtle);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: var(--accent);
+    }
+
+    .bar-fill.teal {
+      background: var(--teal);
+    }
+
+    .bar-fill.warn {
+      background: var(--warn);
+    }
+
+    .bar-desc {
+      margin: 0.25rem 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Tabs (modern-web-guidance: tabs) */
+    .tabs-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--line);
+      padding-inline: 0.75rem;
+      scroll-snap-type: inline proximity;
+      scroll-padding-inline: 2.5rem;
+      --fade-size: 2.5rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+    }
+
+    .tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        .tablist {
+          animation: reveal-fade-start linear both, hide-fade-end linear both;
+          animation-timeline: scroll(self inline);
+          animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+        }
+        @keyframes reveal-fade-start {
+          to { --fade-start: var(--fade-size); }
+        }
+        @keyframes hide-fade-end {
+          from { --fade-end: var(--fade-size); }
+        }
+      }
+    }
+
+    .tablist.more-start { --fade-start: var(--fade-size); }
+    .tablist.more-end { --fade-end: var(--fade-size); }
+
+    .tablist [role="tab"],
+    .tablist button {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: var(--text-body);
+      font-weight: 600;
+      padding: 0.9rem 1.15rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .tablist button:hover {
+      color: var(--ink);
+    }
+
+    .tablist button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -3px;
+    }
+
+    .tablist button[aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    /* Underline indicator drawn via border on pseudo-element (WCAG 1.4.1 & forced-colors safe) */
+    .tablist button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.75rem 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    /* Panels placed in single grid cell; zero padding/border on panel itself so hidden="until-found" renders no empty strip */
+    .tabpanels {
+      display: grid;
+    }
+
+    .tabpanels > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .panel-inner {
+      padding: 1.5rem;
+    }
+
+    /* Forensic grid inside tab panel */
+    .forensic-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem 2rem;
+    }
+
+    .forensic-item {
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .forensic-item:nth-child(-n+2) {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .forensic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .forensic-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .forensic-impact {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .forensic-body {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    .forensic-fix {
+      margin: 0.45rem 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Responsive table (modern-web-guidance: responsive-table) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 75vh);
+      container-type: inline-size;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: var(--text-sm);
+      --label-1: "版本";
+      --label-2: "Sub ID";
+      --label-3: "时间 (UTC)";
+      --label-4: "Public LB";
+      --label-5: "较前版变化";
+      --label-6: "状态分类";
+      --label-7: "核心升级与归因";
+    }
+
+    table.data-table caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    table.data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    table.data-table thead th {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+
+    table.data-table tbody th,
+    table.data-table tbody td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    table.data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      border-right: 1px solid var(--line);
+    }
+
+    table.data-table tbody tr.is-peak th,
+    table.data-table tbody tr.is-peak td {
+      background: var(--accent-soft);
+    }
+
+    table.data-table tbody tr:hover th,
+    table.data-table tbody tr:hover td {
+      background: #f1f5f9;
+    }
+
+    table.data-table tbody tr.is-peak:hover th,
+    table.data-table tbody tr.is-peak:hover td {
+      background: #dce9f6;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .status-cell {
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border-radius: 4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-peak { background: var(--accent-soft); color: var(--accent); }
+    .status-gain { background: var(--teal-soft); color: var(--teal); }
+    .status-drop { background: var(--neg-soft); color: var(--neg); }
+    .status-base { background: var(--surface-subtle); color: var(--ink-muted); }
+
+    @container (width < 640px) {
+      table.data-table,
+      table.data-table thead,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table th,
+      table.data-table td {
+        display: block;
+      }
+
+      table.data-table thead {
+        display: none;
+      }
+
+      table.data-table tbody tr {
+        margin: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      table.data-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-subtle);
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      table.data-table tbody td {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 0.5rem;
+        padding: 0.5rem 0.85rem;
+      }
+
+      table.data-table tbody td::before {
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      table.data-table tbody td:nth-child(2)::before { content: var(--label-2); }
+      table.data-table tbody td:nth-child(3)::before { content: var(--label-3); }
+      table.data-table tbody td:nth-child(4)::before { content: var(--label-4); }
+      table.data-table tbody td:nth-child(5)::before { content: var(--label-5); }
+      table.data-table tbody td:nth-child(6)::before { content: var(--label-6); }
+      table.data-table tbody td:nth-child(7)::before { content: var(--label-7); }
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: 1.5rem 1.5rem 3rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .chart-layout {
+        grid-template-columns: 1fr;
+      }
+      .inspector {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 1rem;
+      }
+      .split-grid,
+      .forensic-list {
+        grid-template-columns: 1fr;
+      }
+      .forensic-item:nth-child(2) {
+        border-top: 1px solid var(--line);
+        padding-top: 0.9rem;
+      }
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .metric-cell:nth-child(2) {
+        border-right: none;
+      }
+      .metric-cell:nth-child(1),
+      .metric-cell:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+        padding: 0.65rem 1rem;
+      }
+      .nav-links {
+        width: 100%;
+        gap: 0.95rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner,
+      main {
+        padding-inline: 1rem;
+      }
+      .plate,
+      .panel-inner {
+        padding: 1rem;
+      }
+      .funnel-stage {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">Enveda <span>CASMI 2026</span> 复盘报告</a>
+      <nav class="nav-links" aria-label="报告章节导航">
+        <a href="#trajectory">冲分轨迹</a>
+        <a href="#architecture">核心架构</a>
+        <a href="#deep-dive">法医排错与差距</a>
+        <a href="#submissions">19 次提交总表</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="masthead">
+      <h1>Enveda CASMI 2026：从 0.223 到 0.423 的净室质谱复盘</h1>
+      <p class="masthead-sub">
+        严格遵守零 NIST 合规红线，历经 62 组无泄漏对照实验与 19 次 Kaggle 离线推理提交，自研四类正交深度学习架构与全量倒排索引管线，完整沉淀高维度跨模态检索的实战方法论。
+      </p>
+
+      <div class="metric-strip" role="list" aria-label="核心战绩指标">
+        <div class="metric-cell" role="listitem">
+          <span class="metric-label">最高 Public LB (MRR@25)</span>
+          <span class="metric-value accent">0.423</span>
+          <span class="metric-note">v18b-gpu，较首版净增 +0.200</span>
+        </div>
+        <div class="metric-cell" role="listitem">
+          <span class="metric-label">本地 Class 2 峰值 MRR@25</span>
+          <span class="metric-value teal">0.8902</span>
+          <span class="metric-note">NP250 较纯质量基线提升 +0.5946</span>
+        </div>
+        <div class="metric-cell" role="listitem">
+          <span class="metric-label">反事实谱图依赖增量</span>
+          <span class="metric-value">+0.3318</span>
+          <span class="metric-note">较物理基线 +0.0254 跃升 12 倍</span>
+        </div>
+        <div class="metric-cell" role="listitem">
+          <span class="metric-label">原创 MIT 代码与测试</span>
+          <span class="metric-value">19,634 行</span>
+          <span class="metric-note">86 个 Python 文件，71/71 测试通过</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Flagship Interactive Trajectory -->
+    <section class="section" id="trajectory">
+      <div class="section-head">
+        <div>
+          <h2>十九次提交冲分轨迹与本地消融爬坡</h2>
+          <p class="section-desc">点击或悬停曲线节点，查看每一次跃升与回退背后的精确代码改动与归因日志。</p>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="图表视图切换">
+          <input type="radio" name="chart-mode" id="mode-lb" value="lb" checked />
+          <label for="mode-lb">Public LB 全轨迹 (19 次)</label>
+          <input type="radio" name="chart-mode" id="mode-cv" value="cv" />
+          <label for="mode-cv">本地 Golden Val 消融</label>
+        </div>
+      </div>
+
+      <div class="plate">
+        <div class="chart-layout">
+          <div class="svg-wrap" id="chart-container" aria-label="成绩演进折线图"></div>
+          <aside class="inspector" aria-live="polite" id="chart-inspector">
+            <p class="inspector-title" id="insp-title">v18b GPU (全场峰值)</p>
+            <div class="inspector-score" id="insp-score">0.423</div>
+            <span class="inspector-delta delta-pos" id="insp-delta">较前版 +0.015</span>
+            <dl class="inspector-meta" id="insp-meta"></dl>
+            <p class="inspector-note" id="insp-note"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: System Funnel + 4 Neural Architectures -->
+    <section class="section" id="architecture">
+      <div class="section-head">
+        <div>
+          <h2>端到端四段式检索漏斗与自研神经网络矩阵</h2>
+          <p class="section-desc">结合 1.059 亿 PubChem 质量检索、0.02 Da 倒排峰值索引、四路正交神经网络与物理键断裂验证，在 Kaggle 8.2 小时离线限制内完成全链路推理。</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="plate">
+          <h3>端到端离线推理漏斗</h3>
+          <p class="plate-sub">从 1.059 亿分子库压缩至最终合法去重 Top-25 预测</p>
+
+          <div class="funnel-stage">
+            <div>
+              <div class="stage-name">Stage 0 倒排查表</div>
+              <div class="stage-scale">0.02 Da CSR</div>
+            </div>
+            <div class="stage-body">
+              <p>全量扫描 2-CE 训练集、11.1 万 MassBank 与 13.9 万零 NIST GNPS。兼顾 Class 1 精确匹配与 4-FP 多拓扑近似传播（AP 提速 17 倍、+0.0831 MRR）。</p>
+            </div>
+          </div>
+
+          <div class="funnel-stage">
+            <div>
+              <div class="stage-name">Stage 1 广度粗排</div>
+              <div class="stage-scale">105.9M -&gt; Top-240</div>
+            </div>
+            <div class="stage-body">
+              <p>按校准后 +2.0 ppm 中心质量窗口过滤 PubChem 与 71 万天然产物核心池，由 9 路 FPNet + DreaMS 模型与 10 元素计数头筛出唯一 InChIKey14 候选。</p>
+            </div>
+          </div>
+
+          <div class="funnel-stage">
+            <div>
+              <div class="stage-name">Stage 2 正交精排</div>
+              <div class="stage-scale">24 自研权重 + v4b</div>
+            </div>
+            <div class="stage-body">
+              <p>四类自研模型（Morgan 双塔、FiLM 正向、2D 图正向、2D 图多谱对比）协同 Sanpier、x1full 与 MIT v4b 160 特征引擎，通过零先验纯谱融合与子集对齐双引擎输出精排。</p>
+            </div>
+          </div>
+
+          <div class="funnel-stage">
+            <div>
+              <div class="stage-name">Stage 3 物理与新结构</div>
+              <div class="stage-scale">Top-60 -&gt; Top-25</div>
+            </div>
+            <div class="stage-body">
+              <p>子进程运行 ICEBERG 2.1 + GLACIER（含 AS355 补偿）验证 22,267 条同分异构体，叠加 FR3to25、35-SMARTS 生物合成与 SMARTS 稳定性过滤（误杀 0.04%）和全加合分子网络。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate">
+          <h3>四类自研神经网络正交能力对比</h3>
+          <p class="plate-sub">全部零 PyG 外部图库依赖，Colab G4 Blackwell + 本地 RTX 5060 协同训练</p>
+
+          <div class="bar-list">
+            <div>
+              <div class="bar-item-head">
+                <span class="bar-name">GraphMultiSpec (2D GINE + Peak-Transformer)</span>
+                <span class="bar-stat">95.8% Top-1 (val_loss 0.1336)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill teal" style="width: 95.8%"></div></div>
+              <p class="bar-desc">5 折 RTX + 4 折 G4 共 9 个权重；单折即超越 3 折 Morgan 双塔 +0.0298 NP250 MRR。</p>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span class="bar-name">GraphForwardMS2 v2 (6L/384d 2D GINE-MPNN)</span>
+                <span class="bar-stat">5折均值 val_cos 0.5741</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 87%"></div></div>
+              <p class="bar-desc">43.17M 参数，38 维原子 + 10 维键/环/可断裂特征，碾压同级指纹正向模型 +0.0324。</p>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span class="bar-name">ConditionalForwardMS2 (FiLM 双向 0.10 Da)</span>
+                <span class="bar-stat">G4 峰值 val_cos 0.5478</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 79%"></div></div>
+              <p class="bar-desc">11,700 桶高精度正向 m/z + 反向中性丢失门控头，0.10 Da 较 0.25 Da 单点提升 +0.0264。</p>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span class="bar-name">MultiSpecContrastive (6L/512d 傅里叶双塔)</span>
+                <span class="bar-stat">单独带来 +0.1385 MRR</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 72%"></div></div>
+              <p class="bar-desc">0.005–2000 Da 多尺度傅里叶编码 + float32 跨谱注意力池化 + 同分子式难负例 InfoNCE。</p>
+            </div>
+
+            <div>
+              <div class="bar-item-head">
+                <span class="bar-name">反事实谱图依赖验证 (换谱跌幅)</span>
+                <span class="bar-stat">+0.0254 -&gt; +0.3318 (12x)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill teal" style="width: 91%"></div></div>
+              <p class="bar-desc">严格遵循 arXiv:2611.28096v1 检验，证明预测增益真正源自 MS/MS 碎片而非热度捷径。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Tabbed Deep Dive (Forensic Post-mortems, Gap Analysis, Data Audit, Assets) -->
+    <section class="section" id="deep-dive">
+      <div class="section-head">
+        <div>
+          <h2>深度归因、差距拆解与工程底座</h2>
+          <p class="section-desc">切换下方专题面板，复盘六次最具复用价值的法医排错现场、0.423 到 0.59 的结构性差距及数据合规边界。</p>
+        </div>
+      </div>
+
+      <div class="tabs-shell">
+        <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="深度分析专题">
+          <button type="button" role="tab" id="tab-forensics" aria-selected="true" focusgroupstart>六次法医级排错复盘</button>
+          <button type="button" role="tab" id="tab-gap" aria-selected="false">0.423 到 0.59 差距拆解</button>
+          <button type="button" role="tab" id="tab-data" aria-selected="false">254 万训练谱图与防泄漏</button>
+          <button type="button" role="tab" id="tab-assets" aria-selected="false">代码、算力与零 NIST 资产</button>
+        </div>
+
+        <div class="tabpanels">
+          <!-- Panel 1: Forensics -->
+          <div role="tabpanel" aria-labelledby="tab-forensics" tabindex="0">
+            <div class="panel-inner">
+              <div class="forensic-list">
+                <article class="forensic-item">
+                  <div class="forensic-head">
+                    <h3 class="forensic-title">Top-120 局部重标准化量纲反转</h3>
+                    <span class="forensic-impact delta-pos">修复后模拟 +0.0811</span>
+                  </div>
+                  <p class="forensic-body">v4 在 Stage-2 对 Top-120 子集重做 z-score，把原本 std 约 0.55 的全窗口分差拉成 1.0，叠加 0.20*doc 后使光谱与热度比例从 2.5:1 倒置为 1:2.3。</p>
+                  <p class="forensic-fix">v5 根治：引入全窗口锚定融合（Full-Window Anchored Fusion），锁定全局尺度基准。</p>
+                </article>
+
+                <article class="forensic-item">
+                  <div class="forensic-head">
+                    <h3 class="forensic-title">质量斜率漏除 100.0 静默归零</h3>
+                    <span class="forensic-impact delta-pos">v7 精确匹配 2 -&gt; 300,210</span>
+                  </div>
+                  <p class="forensic-body">v6 虽取得 0.329 新高，但日志审计暴露训练集索引因中性质量斜率漏除 100.0，30 万条精确匹配静默退化到仅剩 2 条且全程无报错。</p>
+                  <p class="forensic-fix">v7 根治：修正单位换算并建立每次发版必审的 12–18 项检索命中数硬断言。</p>
+                </article>
+
+                <article class="forensic-item">
+                  <div class="forensic-head">
+                    <h3 class="forensic-title">GBDT 文献热度捷径过拟合</h3>
+                    <span class="forensic-impact delta-neg">v11 LB -0.011 / 低热度 0.370</span>
+                  </div>
+                  <p class="forensic-body">v11 将光谱分与 doc_pop 共同送入 49 特征 LightGBM LambdaRank，模型将 74.9% 分裂增益压在文献热度上，新分子压力测试从 0.892 崩塌到 0.370。</p>
+                  <p class="forensic-fix">v14–v16 根治：设计严格剥离 doc/bio 的 PureSpec 纯谱元排序器，先纯谱融合再低自由度加回先验。</p>
+                </article>
+
+                <article class="forensic-item">
+                  <div class="forensic-head">
+                    <h3 class="forensic-title">子集均值坍缩反转与 ppm 反号</h3>
+                    <span class="forensic-impact delta-pos">v18b 突破至 0.423 (+0.015)</span>
+                  </div>
+                  <p class="forensic-body">v17 仅在 v4b 覆盖子集上做 z-score（均值拉回 0），把引擎 A 原本 +1.5σ 的头部赢家拽下水，导致 19 个精确匹配被局外零分分子反超（-0.0713 OOF）；且 center_ppm 用 -1.5 而实测为 +2.15 ppm。</p>
+                  <p class="forensic-fix">v18b 根治：实现子集均值方差对齐融合（Subset-Aligned Blending）并校准 +2.0 ppm 中心。</p>
+                </article>
+
+                <article class="forensic-item">
+                  <div class="forensic-head">
+                    <h3 class="forensic-title">OOF 候选池选择性偏差陷阱</h3>
+                    <span class="forensic-impact delta-neg">v19b LB -0.045 (0.378)</span>
+                  </div>
+                  <p class="forensic-body">oof_v16_full.parquet 中 98.9% 真值落在 71 万核心池内，误导 v19b 砍掉 82% 的 PubChem 105M R2-5 槽位，重创隐藏测试集里的 PubChem 独有 Class 2 分子。</p>
+                  <p class="forensic-fix">v20 根治：立即恢复 PubChem-240 广覆盖主干，不再用单源有偏 OOF 决定跨池配额。</p>
+                </article>
+
+                <article class="forensic-item">
+                  <div class="forensic-head">
+                    <h3 class="forensic-title">未门控虚拟分子化学垃圾泄漏</h3>
+                    <span class="forensic-impact delta-pos">不稳定结构 323 -&gt; 4</span>
+                  </div>
+                  <p class="forensic-body">未加化学稳定性约束的 v4b_gen 虚拟派生器在 v19b 占据了 49.8% 的 R2-5 槽位（980 个半缩醛胺、487 个烯胺、102 个环丙烯、69 个偕二醇），在 v18b 中也挤占了 25.2%。</p>
+                  <p class="forensic-fix">v20 根治：引入误杀率仅 0.04%（5,000 真实 NP 实测）的 SMARTS 稳定性过滤器在源头拦截。</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Structural Gap -->
+          <div role="tabpanel" aria-labelledby="tab-gap" hidden="until-found">
+            <div class="panel-inner">
+              <div class="split-grid">
+                <div>
+                  <h3>从 0.423 到 0.55–0.59 的结构性增量拆解</h3>
+                  <p class="plate-sub">基于 v20 深度归因，纯 Stage-2 融合调参已见顶，剩余上限集中于三类底层瓶颈</p>
+                  <div class="bar-list">
+                    <div>
+                      <div class="bar-item-head">
+                        <span class="bar-name">Class 3 未知新结构 (约占测试集 52%)</span>
+                        <span class="bar-stat">可提升 +0.065 ~ +0.100</span>
+                      </div>
+                      <div class="bar-track"><div class="bar-fill teal" style="width: 100%"></div></div>
+                      <p class="bar-desc">占总差距一半以上。当前 VT0 47.7M 仍偏盲目检索，缺少母体谱图对齐与区域选择性（Regio）专用统一打分器。</p>
+                    </div>
+                    <div>
+                      <div class="bar-item-head">
+                        <span class="bar-name">Class 2 已知结构无谱 (约占测试集 20%)</span>
+                        <span class="bar-stat">可提升 +0.040 ~ +0.055</span>
+                      </div>
+                      <div class="bar-track"><div class="bar-fill" style="width: 58%"></div></div>
+                      <p class="bar-desc">UnseenExt Stage-1 Top-60 召回仅 46.8%；负离子模式缺少专用正向/DAG 模型（ICEBERG/GLACIER 负离子覆盖近 0%）。</p>
+                    </div>
+                    <div>
+                      <div class="bar-item-head">
+                        <span class="bar-name">Class 1 已知谱库 (约占测试集 28%)</span>
+                        <span class="bar-stat">可提升 +0.020 ~ +0.035</span>
+                      </div>
+                      <div class="bar-track"><div class="bar-fill warn" style="width: 34%"></div></div>
+                      <p class="bar-desc">跨仪器（Orbitrap/Q-TOF 与 timsTOF）碰撞能量差异与精确匹配锁顶阈值仍存在 0.72–0.92 灰色地带。</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="svg-wrap" id="gap-svg-wrap" aria-label="差距结构饼条图"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Data & Zero-Leakage CV -->
+          <div role="tabpanel" aria-labelledby="tab-data" hidden="until-found">
+            <div class="panel-inner">
+              <div class="split-grid">
+                <div>
+                  <h3>官方 train.parquet 谱库构成 (2,539,608 张)</h3>
+                  <p class="plate-sub">正离子 1,899,640 张 (74.8%)，负离子 639,968 张 (25.2%)</p>
+                  <div class="svg-wrap" id="lib-svg-wrap" aria-label="训练集谱库分布柱状图"></div>
+                </div>
+                <div>
+                  <h3>零泄漏连通分量交叉验证 (src/cv/split.py)</h3>
+                  <p class="plate-sub">锁定 rdkit==2026.03.3 官方互变异构体规范化</p>
+                  <div class="bar-list">
+                    <div>
+                      <div class="bar-item-head">
+                        <span class="bar-name">原始唯一结构 -&gt; 连通分量去重分组</span>
+                        <span class="bar-stat">275,810 -&gt; 274,185 组</span>
+                      </div>
+                      <div class="bar-track"><div class="bar-fill" style="width: 99%"></div></div>
+                      <p class="bar-desc">检测出 1.584% 互变异构体键漂移与 2 跳传递链，合并 1,625 对孪生体彻底封堵跨折泄漏。</p>
+                    </div>
+                    <div>
+                      <div class="bar-item-head">
+                        <span class="bar-name">Golden Val 黄金验证集</span>
+                        <span class="bar-stat">1,750 组 (含全部 250 timsTOF NP)</span>
+                      </div>
+                      <div class="bar-track"><div class="bar-fill teal" style="width: 78%"></div></div>
+                      <p class="bar-desc">整库留出（Whole-Library Holdout）评估 Class 1，屏蔽全部自身谱图与库统计评估 Class 2，删除真值评估 Class 3。</p>
+                    </div>
+                    <div>
+                      <div class="bar-item-head">
+                        <span class="bar-name">分子量分布差异 (中位数)</span>
+                        <span class="bar-stat">NP 384.27 Da vs enveda-180 330.12 Da</span>
+                      </div>
+                      <div class="bar-track"><div class="bar-fill warn" style="width: 68%"></div></div>
+                      <p class="bar-desc">enveda-np-examples 中位数 354.19 Da，天然产物显著重于常规小分子，直接指导了质量窗口与 E180X 域校准设计。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Assets & Compliance -->
+          <div role="tabpanel" aria-labelledby="tab-assets" hidden="until-found">
+            <div class="panel-inner">
+              <div class="split-grid">
+                <div>
+                  <h3>原创 MIT 代码仓库规模</h3>
+                  <p class="plate-sub">总计 86 个 Python 源文件，19,634 行代码，71/71 本地 pytest 绿灯</p>
+                  <div class="bar-list">
+                    <div>
+                      <div class="bar-item-head"><span class="bar-name">src/ 核心算法、模型与推理模块</span><span class="bar-stat">41 文件 / 10,156 行</span></div>
+                      <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                    </div>
+                    <div>
+                      <div class="bar-item-head"><span class="bar-name">scripts/ OOF 抽取、元排序与发布</span><span class="bar-stat">15 文件 / 3,572 行</span></div>
+                      <div class="bar-track"><div class="bar-fill" style="width: 35%"></div></div>
+                    </div>
+                    <div>
+                      <div class="bar-item-head"><span class="bar-name">colab/ G4 Blackwell 与 H100 云端训练</span><span class="bar-stat">9 文件 / 2,497 行</span></div>
+                      <div class="bar-track"><div class="bar-fill teal" style="width: 25%"></div></div>
+                    </div>
+                    <div>
+                      <div class="bar-item-head"><span class="bar-name">tests/ 泄漏、合规与回归单元测试</span><span class="bar-stat">19 文件 / 1,840 行</span></div>
+                      <div class="bar-track"><div class="bar-fill teal" style="width: 18%"></div></div>
+                    </div>
+                    <div>
+                      <div class="bar-item-head"><span class="bar-name">notebooks/ Kaggle 离线端到端总装</span><span class="bar-stat">2 文件 / 1,569 行</span></div>
+                      <div class="bar-track"><div class="bar-fill warn" style="width: 15%"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3>严格零 NIST 合规与算力协同</h3>
+                  <p class="plate-sub">完整记录于 NOTICE.md 与 state/external_data_audit.md</p>
+                  <div class="funnel-stage">
+                    <div>
+                      <div class="stage-name">自动合规守卫</div>
+                      <div class="stage-scale">Zero NIST</div>
+                    </div>
+                    <div class="stage-body">
+                      <p>永久封禁含未过滤 NIST 的 takumuhata/casmi26-extlib 与无溯源 agentili 权重；GNPS 加载强制 EXTLIB_NIST_CLEAN=True 自动丢弃 117 条 NIST 行，MassBank 强制过滤 ~is_casmi_subset。</p>
+                    </div>
+                  </div>
+                  <div class="funnel-stage">
+                    <div>
+                      <div class="stage-name">三端算力分工</div>
+                      <div class="stage-scale">RTX / G4 / T4</div>
+                    </div>
+                    <div class="stage-body">
+                      <p>本地 RTX 5060 8GB 负责快反原型与 5 折 GraphMultiSpec（最高 95.8%）；Colab Pro+ G4 Blackwell 负责 5 折满容量 MultiSpec/Forward/GraphFW v2；Kaggle T4 执行 19 次全量离线推理（均控制在 8.2h 熔断线内）。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Full 19-Submission Responsive Table -->
+    <section class="section" id="submissions">
+      <div class="section-head">
+        <div>
+          <h2>全部 19 次 Kaggle 完整提交台账</h2>
+          <p class="section-desc">所有提交均经 10,000/10,000 SMILES 合法性与 0 重复 InChIKey14 校验，支持按里程碑状态筛选。</p>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="提交记录筛选">
+          <input type="radio" name="sub-filter" id="filter-all" value="all" checked />
+          <label for="filter-all">全部 19 次</label>
+          <input type="radio" name="sub-filter" id="filter-best" value="best" />
+          <label for="filter-best">刷新新高</label>
+          <input type="radio" name="sub-filter" id="filter-drop" value="drop" />
+          <label for="filter-drop">诊断回退</label>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="sub-table-caption" class="table-wrapper">
+        <table class="data-table">
+          <caption id="sub-table-caption">Enveda CASMI 2026 全部 19 次 Kaggle 提交成绩与技术升级记录</caption>
+          <thead>
+            <tr>
+              <th scope="col">版本</th>
+              <th scope="col">Sub ID</th>
+              <th scope="col">时间 (UTC)</th>
+              <th scope="col">Public LB</th>
+              <th scope="col">较前版变化</th>
+              <th scope="col">状态分类</th>
+              <th scope="col">核心升级与归因</th>
+            </tr>
+          </thead>
+          <tbody id="sub-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Enveda CASMI 2026 Clean-Room MIT 复盘交付物 · 全部数据核验自 state/experiments.md 与 Kaggle 真实提交日志</span>
+    <span>配套文档：CASMI2026_Retrospective.md · CASMI2026_Beginner_Guide_For_LLM_Engineers.md</span>
+  </footer>
+
+  <script>
+    const SUBMISSIONS = [
+      { ver: "v1 CPU", id: "59148633", date: "11-30 08:30", score: 0.223, delta: null, tag: "base", runtime: "18.7m CPU", isNewBest: true, note: "首版全链路 MIT 净室基线（F0 MultiSpec + F0 ForwardMS2 0.10Da + LOTUS/NPAtlas + 分子网络 + Class 3），验证零泄漏与 117 条 NIST 自动过滤，但缺乏 1.059 亿 PubChem 召回。" },
+      { ver: "v3 CPU", id: "59153530", date: "11-30 10:32", score: 0.277, delta: 0.054, tag: "gain", runtime: "57.5m CPU", isNewBest: true, note: "挂载 1.059 亿 PubChem + 5 折 fold-safe FPNet + DocPrior + MassBank 80k + GNPS 198k，单次大涨 +0.054。" },
+      { ver: "v4 GPU", id: "59158345", date: "11-30 12:48", score: 0.301, delta: 0.024, tag: "gain", runtime: "37.4m T4", isNewBest: true, note: "切入 T4 GPU 并接入 Colab G4 F0 大模型（ForwardMS2 val_cos=0.5478），首次突破 0.300，同时诊断出 Top-120 重标准化缩放反转缺陷。" },
+      { ver: "v5 CPU", id: "59166326", date: "11-30 16:25", score: 0.310, delta: 0.009, tag: "gain", runtime: "CPU", isNewBest: true, note: "上线全窗口锚定融合修复量纲反转 + 3 折 2D GraphForwardMS2 v1 + 10 元素一致性头 + 近似 Tanimoto 传播。" },
+      { ver: "v6 GPU", id: "59172434", date: "11-30 19:35", score: 0.329, delta: 0.019, tag: "gain", runtime: "33.7m T4", isNewBest: true, note: "Dual-Bank 7x FPNet + 71 万 COCONUT + 15x G4 满血模型（5 MS + 5 FW + 5 GraphFW v2）+ Sanpier v1，实现五连涨。" },
+      { ver: "v7 GPU", id: "59185542", date: "12-01 02:22", score: 0.340, delta: 0.011, tag: "gain", runtime: "45.1m T4", isNewBest: true, note: "修复训练集索引漏除 100.0 Bug（精确匹配从 2 条恢复到 300,210 条）+ 4x G4 GraphMultiSpec + 校准 w_bio=0.45，达成六连涨。" },
+      { ver: "v8 GPU", id: "59186648", date: "12-01 02:57", score: 0.334, delta: -0.006, tag: "drop", runtime: "43.8m T4", isNewBest: false, note: "诊断回退：doc=0 训练的 LightGBM 稀释了 35% PubChem 热度先验，且激进 UNIQ 1.1 (0.70) 误伤近异构体。" },
+      { ver: "v9 GPU", id: "59188830", date: "12-01 04:14", score: 0.384, delta: 0.050, tag: "gain", runtime: "72.0m T4", isNewBest: true, note: "全通道大爆发（单步 +0.050）：一次性在 Python 3.13 离线解锁 DreaMS fe_D + ICEBERG 2.1 + GLACIER + FR3to25 + VT0 47.7M。" },
+      { ver: "v10 GPU", id: "59195184", date: "12-01 07:29", score: 0.386, delta: 0.002, tag: "gain", runtime: "71.0m T4", isNewBest: true, note: "移除 doc=0 LGBM、恢复 Sanpier、动态化 ICEBERG/GLACIER 预算并加入 RTX 95.6% Fold-2 GraphMultiSpec。" },
+      { ver: "v11 GPU", id: "59244644", date: "12-02 08:22", score: 0.375, delta: -0.011, tag: "drop", runtime: "82.7m T4", isNewBest: false, note: "诊断回退：49 特征 v11 LightGBM 将 74.9% 增益压在 doc_pop 上导致新分子过拟合，且 exact_lock=0.92 误抑跨仪器 Class 1 命中。" },
+      { ver: "v12 GPU", id: "59260279", date: "12-02 15:30", score: 0.401, delta: 0.026, tag: "gain", runtime: "87.2m T4", isNewBest: true, note: "一举冲破 0.400 大关：重写 100% 覆盖 0.02 Da 碎片+中性丢失倒排索引（AP 提速 17 倍、+0.0831 本地 MRR）+ 6.7x GNPS 扩容。" },
+      { ver: "v13 GPU", id: "59270750", date: "12-02 20:49", score: 0.401, delta: 0.000, tag: "base", runtime: "83.7m T4", isNewBest: false, note: "平最佳纪录：引入 2-CE 双碰撞能量代表谱倒排索引（+23.1 万谱图）+ 全加合离子分子网络 + 物理精排扩至 Top-50。" },
+      { ver: "v14 GPU", id: "59279916", date: "12-03 01:38", score: 0.407, delta: 0.006, tag: "gain", runtime: "89.3m T4", isNewBest: true, note: "首个在 LB 上打败线性基线的二级融合器：零 doc/bio 先验的 PureSpec Tri-Ensemble（RRF6 + PureLGBM + PureRidge）+ Top-50 漏斗。" },
+      { ver: "v15 GPU", id: "59295285", date: "12-03 09:08", score: 0.408, delta: 0.001, tag: "gain", runtime: "101.6m T4", isNewBest: true, note: "严格零锚点 PureSpec-Quad v15 + 4-FP 多拓扑传播（Morgan2+Morgan3+AtomPair+MACCS，本地 +0.0269）+ Top-60 漏斗。" },
+      { ver: "v16c GPU", id: "59316678", date: "12-03 20:04", score: 0.409, delta: 0.001, tag: "gain", runtime: "105.7m T4", isNewBest: true, note: "一次性清零 10 个底层代码缺陷（多加合分组、去重前置、母离子对称剥离、零重复计算 DreaMS）+ zero_ml_v16 + 满额 22,127 条 GLACIER。" },
+      { ver: "v17 GPU", id: "59331465", date: "12-04 04:05", score: 0.408, delta: -0.001, tag: "drop", runtime: "125.2m T4", isNewBest: false, note: "接入 MIT v4b 160 特征引擎 + CC0 50.7 万 GNPS，但被“子集均值坍缩反转”（-0.0713 OOF）与 center_ppm=-1.5 反号抵消收益。" },
+      { ver: "v18b GPU", id: "59433161", date: "12-06 09:08", score: 0.423, delta: 0.015, tag: "peak", runtime: "130.0m T4", isNewBest: true, note: "全场最高分：彻底修复 v17 全部四大冒烟 Bug（子集对齐双引擎 + fpnet_0 + +2.0 ppm 校准 + AS355 补全），可见训练集 Rank-1 留存达 397/400。" },
+      { ver: "v19b GPU", id: "59614906", date: "12-09 18:36", score: 0.378, delta: -0.045, tag: "drop", runtime: "133.4m T4", isNewBest: false, note: "激进倒置漏斗暴露两大深层真相：OOF 98.9% 落在核心池导致误杀 PubChem 105M（R2-5 降 82%），且未门控 v4b_gen 化学垃圾占满 49.8% 槽位。" },
+      { ver: "v20 GPU", id: "59630237", date: "12-10 02:09", score: 0.417, delta: 0.039, tag: "gain", runtime: "139.3m T4", isNewBest: false, note: "精准止损回调（+0.039）：恢复 PubChem-240 主干并加入误杀率仅 0.04% 的 SMARTS 稳定性过滤，将不稳定垃圾分子从 323 降至 4。" }
+    ];
+
+    const CV_ABLATIONS = [
+      { ver: "E002 纯质量", id: "Class2 Base", date: "11-29", score: 0.2956, delta: null, tag: "base", runtime: "0.011 s/mol", note: "仅用母离子精确质量窗口召回，屏蔽所有自身谱图与库统计，作为无泄漏 Class 2 基准。" },
+      { ver: "E003 +NPX", id: "OOF Prior", date: "11-29", score: 0.3556, delta: 0.0600, tag: "gain", runtime: "0.006 s/mol", note: "加入严格折外天然产物先验（AUC 0.9721），R@25 跃升 +11.25% 至 97.0%。" },
+      { ver: "E004 +物理", id: "IsomerPhys", date: "11-29", score: 0.4327, delta: 0.0771, tag: "gain", runtime: "0.032 s/mol", note: "零训练 1+2 键断裂、中性丢失与质量亏损物理特征，单步提升 +0.0771 NP250 MRR。" },
+      { ver: "E008 +MS", id: "MultiSpec F0", date: "11-30", score: 0.5567, delta: 0.1240, tag: "gain", runtime: "0.067 s/mol", note: "首版自研多谱傅里叶 Transformer 双塔（val_loss 0.4474）单模跃升 +0.1240。" },
+      { ver: "E009 +FW", id: "ForwardMS2", date: "11-30", score: 0.6159, delta: 0.0592, tag: "gain", runtime: "0.074 s/mol", note: "FiLM 双向正向 MS/MS 谱图预测器（0.25 Da），单模突破 0.6159。" },
+      { ver: "E017 0.10Da", id: "Dual+Net", date: "11-30", score: 0.6369, delta: 0.0210, tag: "gain", runtime: "0.065 s/mol", note: "升级 0.10 Da 精细分桶（11,700 桶）并叠加测试集内部分子网络与撞车消解。" },
+      { ver: "E021 2F融合", id: "OOF Blend", date: "11-30", score: 0.7886, delta: 0.1517, tag: "gain", runtime: "5-fold OOF", note: "2 折 0.10 Da 正向模型 + 双塔折外融合，All 首次突破 0.80 达到 0.8037，NP250 达 0.7886。" },
+      { ver: "E027 v4校准", id: "Std-Z Fusion", date: "11-30", score: 0.8826, delta: 0.0940, tag: "gain", runtime: "n=349", note: "3x3 自研神经网络叠加 FPNet 与标准化 Z 融合，NP250 R@1 跃升至 79.6%。" },
+      { ver: "E029 +2D图", id: "GraphFW v1", date: "11-30", score: 0.8902, delta: 0.0076, tag: "peak", runtime: "0.059 s/mol", note: "引入纯 PyTorch 2D GINE-MPNN 图正向模型，NP250 峰值冲至 0.8902（R@1 81.6%）。" }
+    ];
+
+    let activeSeries = "lb";
+    let selectedIndex = 16; // v18b peak
+
+    function renderLineChart() {
+      const data = activeSeries === "lb" ? SUBMISSIONS : CV_ABLATIONS;
+      if (selectedIndex >= data.length) selectedIndex = data.length - 1;
+
+      const W = 760, H = 330;
+      const pad = { top: 26, right: 24, bottom: 48, left: 52 };
+      const innerW = W - pad.left - pad.right;
+      const innerH = H - pad.top - pad.bottom;
+
+      const minY = activeSeries === "lb" ? 0.20 : 0.25;
+      const maxY = activeSeries === "lb" ? 0.45 : 0.95;
+      const ticks = activeSeries === "lb"
+        ? [0.20, 0.25, 0.30, 0.35, 0.40, 0.45]
+        : [0.30, 0.45, 0.60, 0.75, 0.90];
+
+      const xOf = (i) => pad.left + (innerW * i) / Math.max(data.length - 1, 1);
+      const yOf = (v) => pad.top + innerH * (1 - (v - minY) / (maxY - minY));
+
+      const pts = data.map((d, i) => [xOf(i), yOf(d.score)]);
+      const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${pts[pts.length - 1][0].toFixed(1)},${(pad.top + innerH).toFixed(1)} L${pts[0][0].toFixed(1)},${(pad.top + innerH).toFixed(1)} Z`;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${activeSeries === "lb" ? "Public LB 19 次提交曲线" : "本地 Golden Val 消融曲线"}">`;
+      svg += `<defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0f4c81" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#0f4c81" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>`;
+
+      // Grid lines
+      for (const t of ticks) {
+        const y = yOf(t);
+        const isBarrier = activeSeries === "lb" && Math.abs(t - 0.40) < 0.001;
+        svg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="${isBarrier ? "#0b7a75" : "#e2e8f0"}" stroke-width="${isBarrier ? 1.25 : 1}" ${isBarrier ? 'stroke-dasharray="5 4"' : ""} />`;
+        svg += `<text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="${isBarrier ? "#0b7a75" : "#64748b"}" font-size="11.5" font-weight="${isBarrier ? 700 : 500}">${t.toFixed(2)}</text>`;
+      }
+
+      if (activeSeries === "lb") {
+        const y40 = yOf(0.40);
+        svg += `<text x="${pad.left + 8}" y="${(y40 - 7).toFixed(1)}" text-anchor="start" fill="#0b7a75" font-size="11" font-weight="700">0.400 突破线</text>`;
+      }
+
+      // Area & line
+      svg += `<path d="${areaPath}" fill="url(#areaGrad)" />`;
+      svg += `<path d="${linePath}" fill="none" stroke="#0f4c81" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />`;
+
+      // Points & x labels
+      data.forEach((d, i) => {
+        const [x, y] = pts[i];
+        const isSel = i === selectedIndex;
+        const fill = d.tag === "peak" ? "#0f4c81" : d.tag === "drop" ? "#b91c1c" : "#0b7a75";
+        const r = isSel ? 7 : d.tag === "peak" ? 6 : 4.5;
+
+        // X axis label (thin out cleanly when 19 points)
+        const showLabel = activeSeries === "cv" || i % 2 === 0 || i === data.length - 1 || d.tag === "peak";
+        if (showLabel) {
+          const shortVer = d.ver.replace(" GPU", "").replace(" CPU", "");
+          svg += `<text x="${x.toFixed(1)}" y="${H - 16}" text-anchor="middle" fill="${isSel ? "#0f172a" : "#64748b"}" font-size="11" font-weight="${isSel ? 700 : 500}">${shortVer}</text>`;
+        }
+
+        // Value callout on key milestones
+        if (isSel || d.tag === "peak" || (activeSeries === "lb" && (i === 0 || i === 7 || i === 10))) {
+          const offsetY = d.tag === "drop" ? 18 : (activeSeries === "lb" && i === 7 ? 19 : -11);
+          svg += `<text x="${x.toFixed(1)}" y="${(y + offsetY).toFixed(1)}" text-anchor="middle" fill="${fill}" font-size="11.5" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke">${activeSeries === "lb" ? d.score.toFixed(3) : d.score.toFixed(4)}</text>`;
+        }
+
+        if (isSel) {
+          svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${fill}" opacity="0.16" />`;
+        }
+
+        svg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#ffffff" stroke-width="2" style="cursor:pointer" data-idx="${i}" tabindex="0" role="button" aria-label="${d.ver} 得分 ${d.score}" />`;
+      });
+
+      svg += `</svg>`;
+      const container = document.getElementById("chart-container");
+      container.innerHTML = svg;
+
+      container.querySelectorAll("circle[data-idx]").forEach((el) => {
+        const idx = Number(el.dataset.idx);
+        el.addEventListener("mouseenter", () => { selectedIndex = idx; renderLineChart(); });
+        el.addEventListener("click", () => { selectedIndex = idx; renderLineChart(); });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectedIndex = idx;
+            renderLineChart();
+          }
+        });
+      });
+
+      updateInspector(data[selectedIndex]);
+    }
+
+    function updateInspector(item) {
+      document.getElementById("insp-title").textContent = item.ver + (item.tag === "peak" ? " (峰值纪录)" : "");
+      document.getElementById("insp-score").textContent = activeSeries === "lb" ? item.score.toFixed(3) : item.score.toFixed(4);
+      const deltaEl = document.getElementById("insp-delta");
+      if (item.delta === null) {
+        deltaEl.textContent = "起点基线";
+        deltaEl.className = "inspector-delta delta-flat";
+      } else if (item.delta > 0) {
+        deltaEl.textContent = `较前版 +${activeSeries === "lb" ? item.delta.toFixed(3) : item.delta.toFixed(4)}`;
+        deltaEl.className = "inspector-delta delta-pos";
+      } else if (item.delta < 0) {
+        deltaEl.textContent = `较前版 ${activeSeries === "lb" ? item.delta.toFixed(3) : item.delta.toFixed(4)}`;
+        deltaEl.className = "inspector-delta delta-neg";
+      } else {
+        deltaEl.textContent = "较前版持平 (0.000)";
+        deltaEl.className = "inspector-delta delta-flat";
+      }
+
+      document.getElementById("insp-meta").innerHTML = `
+        <dt>${activeSeries === "lb" ? "Kaggle Sub ID" : "实验编号"}</dt><dd class="mono">${item.id}</dd>
+        <dt>时间 (UTC)</dt><dd>${item.date}</dd>
+        <dt>运行耗时</dt><dd>${item.runtime}</dd>
+      `;
+      document.getElementById("insp-note").textContent = item.note;
+    }
+
+    // Secondary SVG 1: Gap stacked horizontal bars
+    function renderGapSvg() {
+      const items = [
+        { label: "当前峰值 v18b", val: 0.423, color: "#0f4c81" },
+        { label: "Class 3 新结构空间", val: 0.083, color: "#0b7a75" },
+        { label: "Class 2 召回与负离子", val: 0.048, color: "#2563eb" },
+        { label: "Class 1 跨仪器精标", val: 0.028, color: "#d97706" }
+      ];
+      const W = 480, H = 256;
+      const maxX = 0.60;
+      const scale = (v) => (v / maxX) * 410;
+      let acc = 0;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="从 0.423 到 0.582 潜在得分构成瀑布图">`;
+      svg += `<text x="20" y="22" fill="#0f172a" font-size="13" font-weight="700">通往 0.58+ 潜在天花板的增量瀑布分解 (MRR@25)</text>`;
+      items.forEach((it, idx) => {
+        const y = 56 + idx * 45;
+        const x = 20 + scale(acc);
+        const w = scale(it.val);
+        svg += `<text x="20" y="${y - 8}" fill="#475569" font-size="11.5" font-weight="600">${it.label}</text>`;
+        svg += `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="22" rx="4" fill="${it.color}" />`;
+        svg += `<text x="${(x + w + 7).toFixed(1)}" y="${y + 15}" fill="#0f172a" font-size="11.5" font-weight="700">${idx === 0 ? it.val.toFixed(3) : "+" + it.val.toFixed(3)}</text>`;
+        acc += it.val;
+      });
+      svg += `<line x1="20" y1="234" x2="430" y2="234" stroke="#cbd5e1" stroke-width="1" />`;
+      [0, 0.2, 0.4, 0.6].forEach((t) => {
+        const tx = 20 + scale(t);
+        svg += `<text x="${tx.toFixed(1)}" y="249" text-anchor="middle" fill="#64748b" font-size="11">${t.toFixed(1)}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("gap-svg-wrap").innerHTML = svg;
+    }
+
+    // Secondary SVG 2: Training library distribution
+    function renderLibSvg() {
+      const libs = [
+        { name: "enveda-180", n: 1153785, color: "#0f4c81" },
+        { name: "pluskal_ms2", n: 527581, color: "#2563eb" },
+        { name: "riken", n: 347171, color: "#0b7a75" },
+        { name: "gnps", n: 220849, color: "#0d9488" },
+        { name: "massbank", n: 101727, color: "#475569" },
+        { name: "mona", n: 92416, color: "#64748b" },
+        { name: "spectraverse+其他", n: 96079, color: "#94a3b8" }
+      ];
+      const W = 480, H = 228;
+      const maxN = 1200000;
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="254 万训练谱图来源分布">`;
+      libs.forEach((l, i) => {
+        const y = 14 + i * 30;
+        const w = Math.max(6, (l.n / maxN) * 270);
+        svg += `<text x="122" y="${y + 15}" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="600">${l.name}</text>`;
+        svg += `<rect x="130" y="${y + 2}" width="${w.toFixed(1)}" height="18" rx="3" fill="${l.color}" />`;
+        svg += `<text x="${(136 + w).toFixed(1)}" y="${y + 15}" fill="#475569" font-size="11.5">${(l.n / 1000).toFixed(1)}k</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("lib-svg-wrap").innerHTML = svg;
+    }
+
+    // Render 19-submission table
+    function renderTable(filter = "all") {
+      const tbody = document.getElementById("sub-table-body");
+      const rows = SUBMISSIONS.filter((s) => {
+        if (filter === "best") return s.isNewBest;
+        if (filter === "drop") return s.tag === "drop";
+        return true;
+      });
+
+      tbody.innerHTML = rows.map((s) => {
+        const deltaTxt = s.delta === null ? "baseline" : (s.delta > 0 ? `+${s.delta.toFixed(3)}` : s.delta.toFixed(3));
+        const deltaCls = s.delta === null || s.delta === 0 ? "delta-flat" : (s.delta > 0 ? "delta-pos" : "delta-neg");
+        const statusMap = {
+          peak: ["全场峰值", "status-peak"],
+          gain: [s.isNewBest ? "刷新新高" : "回调恢复", "status-gain"],
+          drop: ["诊断回退", "status-drop"],
+          base: [s.delta === null ? "初始基线" : "持平前高", "status-base"]
+        };
+        const [stLabel, stCls] = statusMap[s.tag];
+        return `<tr class="${s.tag === "peak" ? "is-peak" : ""}">
+          <th scope="row">${s.ver}</th>
+          <td class="mono">${s.id}</td>
+          <td>${s.date}</td>
+          <td class="mono"><strong>${s.score.toFixed(3)}</strong></td>
+          <td class="mono ${deltaCls}"><strong>${deltaTxt}</strong></td>
+          <td><span class="status-cell ${stCls}">${stLabel}</span></td>
+          <td>${s.note}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    // Tabs interaction (modern-web-guidance: tabs with hidden="until-found" + beforematch + keyboard arrow support)
+    function initTabs() {
+      const tablist = document.querySelector(".tablist");
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function selectTab(targetTab, moveFocus = false) {
+        tabs.forEach((t, idx) => {
+          const active = t === targetTab;
+          t.setAttribute("aria-selected", String(active));
+          t.toggleAttribute("focusgroupstart", active);
+          const panel = panels[idx];
+          if (active) {
+            panel.removeAttribute("hidden");
+            panel.setAttribute("tabindex", "0");
+          } else {
+            panel.setAttribute("hidden", "until-found");
+            panel.removeAttribute("tabindex");
+          }
+        });
+        targetTab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+        if (moveFocus) targetTab.focus();
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (e) => {
+          let next = null;
+          if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+          else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === "Home") next = tabs[0];
+          else if (e.key === "End") next = tabs[tabs.length - 1];
+          if (next) {
+            e.preventDefault();
+            selectTab(next, true);
+          }
+        });
+      });
+
+      // Sync tab selection when find-in-page matches hidden="until-found" content
+      panels.forEach((panel, idx) => {
+        panel.addEventListener("beforematch", () => selectTab(tabs[idx]));
+      });
+
+      // Fallback scroll-edge fades when scroll-driven animations are unsupported
+      if (!CSS.supports("animation-timeline", "scroll()")) {
+        const [first, last] = [tabs[0], tabs[tabs.length - 1]];
+        const obs = new IntersectionObserver((entries) => {
+          for (const { target, intersectionRatio } of entries) {
+            tablist.classList.toggle(target === first ? "more-start" : "more-end", intersectionRatio < 1);
+          }
+        }, { root: tablist, threshold: 1, rootMargin: "1px" });
+        obs.observe(first);
+        obs.observe(last);
+      }
+    }
+
+    // Fallback for scroll-progress indicator when animation-timeline is unsupported
+    function initScrollProgressFallback() {
+      if (!CSS.supports("animation-timeline", "scroll()")) {
+        const bar = document.getElementById("scroll-progress");
+        const update = () => {
+          const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+          bar.style.transform = `scaleX(${ratio})`;
+        };
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+      }
+    }
+
+    // Mode & filter wiring
+    document.querySelectorAll('input[name="chart-mode"]').forEach((r) => {
+      r.addEventListener("change", (e) => {
+        activeSeries = e.target.value;
+        selectedIndex = activeSeries === "lb" ? 16 : CV_ABLATIONS.length - 1;
+        renderLineChart();
+      });
+    });
+
+    document.querySelectorAll('input[name="sub-filter"]').forEach((r) => {
+      r.addEventListener("change", (e) => renderTable(e.target.value));
+    });
+
+    renderLineChart();
+    renderGapSvg();
+    renderLibSvg();
+    renderTable("all");
+    initTabs();
+    initScrollProgressFallback();
+  </script>
+</body>
+</html>

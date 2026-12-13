@@ -1,0 +1,13 @@
+# Modular compliant retrieval + reranking baseline config
+mass_window_ppm: 10.0
+timstof_ppm_center: -1.5
+timstof_ppm_free: 3.0
+fragment_tolerance_da: 0.015
+analog_max_shift_da: 200.0
+max_peaks_per_spectrum: 128
+min_relative_intensity: 0.005
+top_k_candidates_per_molecule: 200
+top_k_forward_verify: 80
+top_k_submit: 25
+kaggle_time_budget_hours: 8.2
+smoke_test_signature_md5: "654e030e4173780e945252b4a5adf70b"

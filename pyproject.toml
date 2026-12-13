@@ -1,0 +1,26 @@
+[project]
+name = "enveda-casmi-2026"
+version = "0.1.0"
+description = "Enveda CASMI 2026 - Molecule ID From Mass Spectra"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "rdkit==2026.03.3",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "pandas>=2.2",
+    "polars>=1.18",
+    "pyarrow>=18.0",
+    "scikit-learn>=1.6",
+    "lightgbm>=4.5",
+    "pyyaml>=6.0",
+    "tqdm>=4.67",
+    "kaggle>=1.7",
+    "matplotlib>=3.10",
+    "plotly>=6.0",
+    "pytest>=8.3",
+    "numba>=0.61",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

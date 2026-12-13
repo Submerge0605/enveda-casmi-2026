@@ -1,0 +1,54 @@
+{
+  "train_total_spectra": 2539608,
+  "train_libs": {
+    "enveda-180": 1153785,
+    "pluskal_ms2": 527581,
+    "riken": 347171,
+    "gnps": 220849,
+    "massbank": 101727,
+    "mona": 92416,
+    "spectraverse": 50933,
+    "msdial": 40765,
+    "drug_plus": 2545,
+    "enveda-np-examples": 1184,
+    "masaryk": 652
+  },
+  "train_top12_adducts": {
+    "[M+H]+": 1324585,
+    "[M-H]-": 465688,
+    "[2M+Na]+": 190033,
+    "[M+Na]+": 178092,
+    "[2M+H]+": 92041,
+    "[M+CH2O2-H]-": 83188,
+    "[2M-H]-": 56172,
+    "[M+NH4]+": 53452,
+    "[M+Cl]-": 27511,
+    "[M-H2O+H]+": 21682,
+    "[M+K]+": 18955,
+    "[M]+": 8818
+  },
+  "train_modes": {
+    "positive": 1899640,
+    "negative": 639968
+  },
+  "test_dummy_rows": 1213,
+  "test_dummy_molecules": 400,
+  "test_dummy_adducts": {
+    "[M+H]+": 959,
+    "[M-H]-": 193,
+    "[M+CH2O2-H]-": 31,
+    "[M+Na]+": 22,
+    "[M+NH4]+": 4,
+    "[M+K]+": 2,
+    "[M+Cl]-": 2
+  },
+  "unique_orig_ik14": 275810,
+  "unique_metric_ik14": 274186,
+  "connected_groups": 274185,
+  "tautomer_changed_pct": 1.584,
+  "golden_val_groups": 1750,
+  "enveda_np_groups": 250,
+  "enveda180_mass_median": 330.12,
+  "np_mass_median": 384.27,
+  "enveda_np_mass_median": 354.19
+}

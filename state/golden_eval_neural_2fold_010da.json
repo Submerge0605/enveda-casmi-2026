@@ -1,0 +1,166 @@
+{
+  "Class1_CrossLib": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.8559326077796473,
+      "recall1": 0.7725,
+      "recall5": 0.9575,
+      "recall25": 0.99,
+      "sec_per_mol": 0.4454
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.8817174249726881,
+      "recall1": 0.808,
+      "recall5": 0.968,
+      "recall25": 1.0
+    }
+  },
+  "Class2_+NPX+IsomerPhys": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.47415721054616183,
+      "recall1": 0.285,
+      "recall5": 0.7525,
+      "recall25": 0.97,
+      "sec_per_mol": 0.0652
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.432667351059673,
+      "recall1": 0.236,
+      "recall5": 0.708,
+      "recall25": 0.98
+    }
+  },
+  "Class2_+MultiSpec": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.6127245564710525,
+      "recall1": 0.44,
+      "recall5": 0.85,
+      "recall25": 0.98,
+      "sec_per_mol": 0.055
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.5566686698630634,
+      "recall1": 0.368,
+      "recall5": 0.816,
+      "recall25": 0.988
+    }
+  },
+  "Class2_+ForwardMS2": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.6824752338982003,
+      "recall1": 0.5275,
+      "recall5": 0.89,
+      "recall25": 0.98,
+      "sec_per_mol": 0.0755
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.6371126259070194,
+      "recall1": 0.456,
+      "recall5": 0.876,
+      "recall25": 0.996
+    }
+  },
+  "Class2_+MultiSpec+ForwardMS2": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.7053641935549831,
+      "recall1": 0.565,
+      "recall5": 0.8975,
+      "recall25": 0.9825,
+      "sec_per_mol": 0.0756
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.6538174860227491,
+      "recall1": 0.484,
+      "recall5": 0.892,
+      "recall25": 0.992
+    }
+  },
+  "Class2_SafetyWithClass3On": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.7050725268883165,
+      "recall1": 0.565,
+      "recall5": 0.8975,
+      "recall25": 0.9825,
+      "sec_per_mol": 0.2976
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.6533952638005269,
+      "recall1": 0.484,
+      "recall5": 0.892,
+      "recall25": 0.992
+    }
+  },
+  "Class3_Novel_BiosynthEnum": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.03831744297369297,
+      "recall1": 0.0075,
+      "recall5": 0.0925,
+      "recall25": 0.1525,
+      "sec_per_mol": 0.0832
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.04597457542457543,
+      "recall1": 0.004,
+      "recall5": 0.12,
+      "recall25": 0.208
+    }
+  },
+  "Class2_+WithinTestNetwork": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.7124732777434982,
+      "recall1": 0.57,
+      "recall5": 0.9025,
+      "recall25": 0.985,
+      "sec_per_mol": 0.0,
+      "n_edges": 177
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.664930188112541,
+      "recall1": 0.492,
+      "recall5": 0.9,
+      "recall25": 0.996
+    }
+  },
+  "Class2_+Network+Collision": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.7124732777434982,
+      "recall1": 0.57,
+      "recall5": 0.9025,
+      "recall25": 0.985,
+      "sec_per_mol": 0.0
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.664930188112541,
+      "recall1": 0.492,
+      "recall5": 0.9,
+      "recall25": 0.996
+    }
+  },
+  "Counterfactual_MassMatchedSwap_Class2": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.37357659528677073,
+      "recall1": 0.2125,
+      "recall5": 0.575,
+      "recall25": 0.89
+    },
+    "true_spectrum_delta_mrr25": 0.33179
+  }
+}

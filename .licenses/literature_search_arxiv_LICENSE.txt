@@ -1,0 +1,3 @@
+arXiv API Terms of Use Notification (https://info.arxiv.org/help/api/index.html)
+Recorded: 2026-11-30T00:23:45+08:00
+User notified to check arXiv API terms and individual paper licenses for any retrieved works.

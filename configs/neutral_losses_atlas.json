@@ -1,0 +1,384 @@
+[
+  {
+    "formula": "H2",
+    "hill_formula": "H2",
+    "reference_smiles": "[H][H]",
+    "exact_mass": 2.01565006446,
+    "name": "Dihydrogen",
+    "ms2analyzer_table_s1_row": 2,
+    "ms2analyzer_table_s1_mass": 2.0156492,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "CH4",
+    "hill_formula": "CH4",
+    "reference_smiles": "C",
+    "exact_mass": 16.03130012892,
+    "name": "Methane",
+    "ms2analyzer_table_s1_row": 6,
+    "ms2analyzer_table_s1_mass": 16.0312984,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "NH3",
+    "hill_formula": "H3N",
+    "reference_smiles": "N",
+    "exact_mass": 17.02654910112,
+    "name": "Ammonia",
+    "ms2analyzer_table_s1_row": 8,
+    "ms2analyzer_table_s1_mass": 17.0265478,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "H2O",
+    "hill_formula": "H2O",
+    "reference_smiles": "O",
+    "exact_mass": 18.01056468403,
+    "name": "Water",
+    "ms2analyzer_table_s1_row": 9,
+    "ms2analyzer_table_s1_mass": 18.0105642,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "HF",
+    "hill_formula": "FH",
+    "reference_smiles": "F",
+    "exact_mass": 20.00622819496,
+    "name": "Hydrogen fluoride",
+    "ms2analyzer_table_s1_row": 10,
+    "ms2analyzer_table_s1_mass": 20.0062278,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "HCN",
+    "hill_formula": "CHN",
+    "reference_smiles": "C#N",
+    "exact_mass": 27.01089903666,
+    "name": "Hydrogen cyanide",
+    "ms2analyzer_table_s1_row": 12,
+    "ms2analyzer_table_s1_mass": 27.0108986,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "CO",
+    "hill_formula": "CO",
+    "reference_smiles": "[C-]#[O+]",
+    "exact_mass": 27.99491461957,
+    "name": "Carbon monoxide",
+    "ms2analyzer_table_s1_row": 13,
+    "ms2analyzer_table_s1_mass": 27.994915,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "C2H4",
+    "hill_formula": "C2H4",
+    "reference_smiles": "C=C",
+    "exact_mass": 28.03130012892,
+    "name": "Ethylene",
+    "ms2analyzer_table_s1_row": 15,
+    "ms2analyzer_table_s1_mass": 28.0312984,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "CH2O",
+    "hill_formula": "CH2O",
+    "reference_smiles": "C=O",
+    "exact_mass": 30.01056468403,
+    "name": "Formaldehyde",
+    "ms2analyzer_table_s1_row": 19,
+    "ms2analyzer_table_s1_mass": 30.0105642,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "CH3OH",
+    "hill_formula": "CH4O",
+    "reference_smiles": "CO",
+    "exact_mass": 32.02621474849,
+    "name": "Methanol",
+    "ms2analyzer_table_s1_row": 24,
+    "ms2analyzer_table_s1_mass": 32.0262134,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "H2S",
+    "hill_formula": "H2S",
+    "reference_smiles": "S",
+    "exact_mass": 33.98772123886,
+    "name": "Hydrogen sulfide",
+    "ms2analyzer_table_s1_row": 26,
+    "ms2analyzer_table_s1_mass": 33.9877212,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "HCl",
+    "hill_formula": "ClH",
+    "reference_smiles": "Cl",
+    "exact_mass": 35.97667771423,
+    "name": "Hydrogen chloride",
+    "ms2analyzer_table_s1_row": 28,
+    "ms2analyzer_table_s1_mass": 35.9766776,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "C2H2O",
+    "hill_formula": "C2H2O",
+    "reference_smiles": "C=C=O",
+    "exact_mass": 42.01056468403,
+    "name": "Ketene",
+    "ms2analyzer_table_s1_row": 30,
+    "ms2analyzer_table_s1_mass": 42.0105642,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "C3H6",
+    "hill_formula": "C3H6",
+    "reference_smiles": "CC=C",
+    "exact_mass": 42.04695019338,
+    "name": "Propene",
+    "ms2analyzer_table_s1_row": 32,
+    "ms2analyzer_table_s1_mass": 42.0469476,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "HNCO",
+    "hill_formula": "CHNO",
+    "reference_smiles": "N=C=O",
+    "exact_mass": 43.00581365623,
+    "name": "Isocyanic acid",
+    "ms2analyzer_table_s1_row": 33,
+    "ms2analyzer_table_s1_mass": 43.0058136,
+    "primary_references": [
+      "10.1016/j.jasms.2008.12.012"
+    ]
+  },
+  {
+    "formula": "CO2",
+    "hill_formula": "CO2",
+    "reference_smiles": "O=C=O",
+    "exact_mass": 43.98982923914,
+    "name": "Carbon dioxide",
+    "ms2analyzer_table_s1_row": 35,
+    "ms2analyzer_table_s1_mass": 43.98983,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "HCOOH",
+    "hill_formula": "CH2O2",
+    "reference_smiles": "O=CO",
+    "exact_mass": 46.0054793036,
+    "name": "Formic acid",
+    "ms2analyzer_table_s1_row": 42,
+    "ms2analyzer_table_s1_mass": 46.0054792,
+    "primary_references": [
+      "10.1002/jms.1234",
+      "10.1021/ac980990v"
+    ]
+  },
+  {
+    "formula": "C2O2",
+    "hill_formula": "C2O2",
+    "exact_mass": 55.98982923914,
+    "name": "CO + CO (two sequential CO losses)",
+    "ms2analyzer_table_s1_row": 49,
+    "ms2analyzer_table_s1_mass": 55.98983,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "C2H2O2",
+    "hill_formula": "C2H2O2",
+    "reference_smiles": "O=CC=O",
+    "exact_mass": 58.0054793036,
+    "name": "Glyoxal",
+    "ms2analyzer_table_s1_row": 53,
+    "ms2analyzer_table_s1_mass": 58.0054792,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "C2H4O2",
+    "hill_formula": "C2H4O2",
+    "reference_smiles": "CC(=O)O",
+    "exact_mass": 60.02112936806,
+    "name": "Acetic acid",
+    "ms2analyzer_table_s1_row": 56,
+    "ms2analyzer_table_s1_mass": 60.0211284,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "SO2",
+    "hill_formula": "O2S",
+    "reference_smiles": "O=S=O",
+    "exact_mass": 63.96190041354,
+    "name": "Sulfur dioxide",
+    "ms2analyzer_table_s1_row": 61,
+    "ms2analyzer_table_s1_mass": 63.961902,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "C6H6",
+    "hill_formula": "C6H6",
+    "reference_smiles": "c1ccccc1",
+    "exact_mass": 78.04695019338,
+    "name": "Benzene",
+    "ms2analyzer_table_s1_row": 76,
+    "ms2analyzer_table_s1_mass": 78.0469476,
+    "primary_references": [
+      "10.1002/rcm.3369"
+    ]
+  },
+  {
+    "formula": "HBr",
+    "hill_formula": "BrH",
+    "reference_smiles": "Br",
+    "exact_mass": 79.92616263223,
+    "name": "Hydrogen bromide",
+    "ms2analyzer_table_s1_row": 78,
+    "ms2analyzer_table_s1_mass": 79.9261606,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "SO3",
+    "hill_formula": "O3S",
+    "reference_smiles": "O=S(=O)=O",
+    "exact_mass": 79.95681503311,
+    "name": "Sulfur trioxide",
+    "ms2analyzer_table_s1_row": 79,
+    "ms2analyzer_table_s1_mass": 79.956817,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  },
+  {
+    "formula": "HPO3",
+    "hill_formula": "HO3P",
+    "reference_smiles": "O=P(=O)O",
+    "exact_mass": 79.96633088936,
+    "name": "Metaphosphoric acid",
+    "ms2analyzer_table_s1_row": 80,
+    "ms2analyzer_table_s1_mass": 79.9663326,
+    "primary_references": [
+      "10.1002/1097-0231(20001015)14:19<1793::AID-RCM95>3.0.CO;2-Q",
+      "10.1021/ac061331i"
+    ]
+  },
+  {
+    "formula": "H3PO4",
+    "hill_formula": "H3O4P",
+    "reference_smiles": "OP(=O)(O)O",
+    "exact_mass": 97.97689557339,
+    "name": "Phosphoric acid",
+    "ms2analyzer_table_s1_row": 94,
+    "ms2analyzer_table_s1_mass": 97.9768968,
+    "primary_references": [
+      "10.1021/ac061331i"
+    ]
+  },
+  {
+    "formula": "HI",
+    "hill_formula": "HI",
+    "reference_smiles": "I",
+    "exact_mass": 127.91229693223,
+    "name": "Hydrogen iodide",
+    "ms2analyzer_table_s1_row": 107,
+    "ms2analyzer_table_s1_mass": 127.9123016,
+    "primary_references": [
+      "10.1021/ac0518809"
+    ]
+  },
+  {
+    "formula": "C5H8O4",
+    "hill_formula": "C5H8O4",
+    "exact_mass": 132.04225873612,
+    "name": "Anhydropentose (pentose residue)",
+    "ms2analyzer_table_s1_row": 111,
+    "ms2analyzer_table_s1_mass": 132.0422568,
+    "primary_references": [
+      "Cabrera, Gabriela M. \"Mass spectrometry in the structural elucidation of natural products: glycosides.\" Phytochemistry: advance in research. Research Signpost, Kerala (2006): 1-22."
+    ]
+  },
+  {
+    "formula": "C6H10O4",
+    "hill_formula": "C6H10O4",
+    "exact_mass": 146.05790880058,
+    "name": "Anhydrodeoxyhexose (deoxyhexose residue)",
+    "ms2analyzer_table_s1_row": 114,
+    "ms2analyzer_table_s1_mass": 146.057906,
+    "primary_references": [
+      "Cabrera, Gabriela M. \"Mass spectrometry in the structural elucidation of natural products: glycosides.\" Phytochemistry: advance in research. Research Signpost, Kerala (2006): 1-22.",
+      "10.5702/massspec.52.57"
+    ]
+  },
+  {
+    "formula": "C6H10O5",
+    "hill_formula": "C6H10O5",
+    "exact_mass": 162.05282342015,
+    "name": "Anhydrohexose (hexose residue)",
+    "ms2analyzer_table_s1_row": 119,
+    "ms2analyzer_table_s1_mass": 162.052821,
+    "primary_references": [
+      "Cabrera, Gabriela M. \"Mass spectrometry in the structural elucidation of natural products: glycosides.\" Phytochemistry: advance in research. Research Signpost, Kerala (2006): 1-22."
+    ]
+  },
+  {
+    "formula": "C6H8O6",
+    "hill_formula": "C6H8O6",
+    "exact_mass": 176.03208797526,
+    "name": "Anhydroglucuronic acid (glucuronide residue)",
+    "ms2analyzer_table_s1_row": 125,
+    "ms2analyzer_table_s1_mass": 176.0320868,
+    "primary_references": [
+      "10.1002/jms.1234",
+      "Cabrera, Gabriela M. \"Mass spectrometry in the structural elucidation of natural products: glycosides.\" Phytochemistry: advance in research. Research Signpost, Kerala (2006): 1-22."
+    ]
+  },
+  {
+    "formula": "C8H13NO5",
+    "hill_formula": "C8H13NO5",
+    "exact_mass": 203.07937252127,
+    "name": "Anhydro-N-acetylhexosamine",
+    "ms2analyzer_table_s1_row": 132,
+    "ms2analyzer_table_s1_mass": 203.0793688,
+    "primary_references": [
+      "10.1002/jms.1234"
+    ]
+  }
+]

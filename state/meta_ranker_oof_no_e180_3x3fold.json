@@ -1,0 +1,152 @@
+{
+  "n_rows": 8911,
+  "n_molecules": 349,
+  "n_features": 39,
+  "active_raw_features": [
+    "ppm_pen",
+    "np_prior_prob",
+    "multispec_raw",
+    "multispec_z",
+    "forward_cos",
+    "forward_cos_z",
+    "forward_top10",
+    "forward_top10_z",
+    "phys_cov_int",
+    "phys_top10",
+    "phys_nl",
+    "phys_unexp_major"
+  ],
+  "best_linear_l2": 0.1,
+  "results": {
+    "heuristic": {
+      "name": "Pipeline_Heuristic",
+      "all": {
+        "n_molecules": 349.0,
+        "mrr25": 0.6903894469670636,
+        "recall1": 0.5329512893982808,
+        "recall5": 0.8939828080229226,
+        "recall25": 0.9885386819484241
+      },
+      "enveda_np250": {
+        "n_molecules": 250.0,
+        "mrr25": 0.668148603030956,
+        "recall1": 0.496,
+        "recall5": 0.892,
+        "recall25": 0.992
+      }
+    },
+    "linear_oof": {
+      "name": "OOF_LinearRanker_L2_0.1",
+      "all": {
+        "n_molecules": 349.0,
+        "mrr25": 0.7769473508510507,
+        "recall1": 0.6532951289398281,
+        "recall5": 0.9455587392550143,
+        "recall25": 0.9914040114613181
+      },
+      "enveda_np250": {
+        "n_molecules": 250.0,
+        "mrr25": 0.7684643892339545,
+        "recall1": 0.636,
+        "recall5": 0.944,
+        "recall25": 0.996
+      }
+    },
+    "lgbm_oof": {
+      "name": "OOF_LGBMLambdaRank",
+      "all": {
+        "n_molecules": 349.0,
+        "mrr25": 0.78317089230413,
+        "recall1": 0.6762177650429799,
+        "recall5": 0.9283667621776505,
+        "recall25": 0.9914040114613181
+      },
+      "enveda_np250": {
+        "n_molecules": 250.0,
+        "mrr25": 0.772985137085137,
+        "recall1": 0.656,
+        "recall5": 0.936,
+        "recall25": 0.996
+      }
+    },
+    "blend_oof": {
+      "name": "OOF_Blend_65Lin_35LGB",
+      "all": {
+        "n_molecules": 349.0,
+        "mrr25": 0.7749462717009745,
+        "recall1": 0.6504297994269341,
+        "recall5": 0.9398280802292264,
+        "recall25": 0.9914040114613181
+      },
+      "enveda_np250": {
+        "n_molecules": 250.0,
+        "mrr25": 0.7697042160737813,
+        "recall1": 0.636,
+        "recall5": 0.94,
+        "recall25": 0.996
+      }
+    }
+  },
+  "top_linear_weights": [
+    [
+      "multispec_raw",
+      0.3127
+    ],
+    [
+      "multispec_raw__gap",
+      0.3039
+    ],
+    [
+      "ppm_pen__z",
+      -0.3017
+    ],
+    [
+      "multispec_raw__z",
+      0.2799
+    ],
+    [
+      "np_prior_prob__gap",
+      0.271
+    ],
+    [
+      "np_prior_prob",
+      0.2669
+    ],
+    [
+      "forward_cos__z",
+      0.2586
+    ],
+    [
+      "forward_cos",
+      0.1894
+    ],
+    [
+      "np_prior_prob__z",
+      0.1848
+    ],
+    [
+      "multispec_z",
+      0.1835
+    ],
+    [
+      "multispec_raw__pct",
+      0.1808
+    ],
+    [
+      "forward_cos__gap",
+      0.177
+    ],
+    [
+      "forward_cos_z",
+      0.1712
+    ],
+    [
+      "forward_top10",
+      0.1661
+    ],
+    [
+      "ppm_pen__pct",
+      -0.1543
+    ]
+  ]
+}

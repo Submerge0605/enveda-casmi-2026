@@ -1,0 +1,144 @@
+{
+  "version": "v15_purespec_quad_cleanroom_zero_doc_bio_anchor",
+  "mode": "quad_v15",
+  "feature_names": [
+    "fpnet_z_raw",
+    "fpnet_z_loc",
+    "dreams_z_raw",
+    "dreams_z_loc",
+    "fz_gap",
+    "fz_grp_ent",
+    "el_z_het",
+    "z_ms_loc",
+    "z_gms_loc",
+    "z_fw_loc",
+    "z_gfw_loc",
+    "graph_minus_morgan",
+    "fwd_minus_ctr",
+    "spec_agree_min",
+    "spec_spread_std",
+    "z_san_loc",
+    "has_san",
+    "ice_raw",
+    "ice_z_all",
+    "ice_z_form",
+    "gl_raw",
+    "gl_z_all",
+    "gl_z_form",
+    "ig_agree_form",
+    "has_ice",
+    "has_gl",
+    "fr_raw",
+    "fr_z_all",
+    "fr_z_form",
+    "has_fr",
+    "z_ap_loc",
+    "analog_prop",
+    "phys_z",
+    "same_form_cnt_log",
+    "cand_count_log",
+    "ig_x_fp"
+  ],
+  "booster_files": [
+    "purespec_v15_rank_f0.txt",
+    "purespec_v15_bin_f0.txt",
+    "purespec_v15_rank_f1.txt",
+    "purespec_v15_bin_f1.txt",
+    "purespec_v15_rank_f2.txt",
+    "purespec_v15_bin_f2.txt",
+    "purespec_v15_rank_f3.txt",
+    "purespec_v15_bin_f3.txt",
+    "purespec_v15_rank_f4.txt",
+    "purespec_v15_bin_f4.txt"
+  ],
+  "ridge_coef": [
+    -7.039232441456989e-05,
+    -0.000782630909816362,
+    -0.0011752422200515867,
+    0.0014236977091059088,
+    -0.00016548062085348648,
+    -0.0032157940324395893,
+    -0.000718356401193887,
+    -0.0013006167253479361,
+    -0.00037303057906683533,
+    0.0019332537660375238,
+    -0.002753724157810211,
+    -0.001879695989191532,
+    0.0004265655006747693,
+    0.002256358345039189,
+    0.0064843399450182915,
+    0.0014558641240000724,
+    0.0,
+    -0.003938305005431175,
+    0.01036502942442894,
+    0.00018789277200994547,
+    -0.002969182562083006,
+    0.010679424740374088,
+    0.0012418763144523837,
+    0.0007147107506170868,
+    -0.0010457132244482636,
+    -0.0010457133990712463,
+    0.00035682413436006756,
+    0.011054581589996814,
+    -0.007140264753252268,
+    0.0,
+    0.031103719025850296,
+    0.00155158817069605,
+    0.00020698308944702148,
+    -0.002719553466886282,
+    -0.008948174305260181,
+    0.019812992215156554
+  ],
+  "ridge_intercept": 0.0841310203075409,
+  "gamma": 0.8,
+  "w_rebal": 0.45,
+  "w_rrf": 0.3,
+  "w_lgbm": 0.15,
+  "w_ridge": 0.1,
+  "top_n": 60,
+  "rrf_k": 6.0,
+  "exact_lock_cos": 0.92,
+  "exact_lock_peaks": 8,
+  "top10_gain": [
+    {
+      "feature": "z_ap_loc",
+      "gain_share": 0.2897
+    },
+    {
+      "feature": "gl_z_all",
+      "gain_share": 0.0959
+    },
+    {
+      "feature": "ice_z_all",
+      "gain_share": 0.0669
+    },
+    {
+      "feature": "fr_z_all",
+      "gain_share": 0.0609
+    },
+    {
+      "feature": "analog_prop",
+      "gain_share": 0.0461
+    },
+    {
+      "feature": "fpnet_z_loc",
+      "gain_share": 0.0433
+    },
+    {
+      "feature": "fz_gap",
+      "gain_share": 0.0341
+    },
+    {
+      "feature": "ig_agree_form",
+      "gain_share": 0.0301
+    },
+    {
+      "feature": "z_fw_loc",
+      "gain_share": 0.0264
+    },
+    {
+      "feature": "fr_raw",
+      "gain_share": 0.0233
+    }
+  ]
+}

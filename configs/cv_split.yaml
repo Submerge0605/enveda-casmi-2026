@@ -1,0 +1,30 @@
+seed: 42
+rdkit_version: "2026.03.3"
+n_folds: 5
+golden_val:
+  include_enveda_np_examples: true
+  np_libraries:
+    - riken
+    - gnps
+    - massbank
+    - mona
+  target_np_sample_molecules: 1500
+  mass_min_da: 155.0
+  mass_max_da: 1165.0
+  test_adducts:
+    - "[M+H]+"
+    - "[M+NH4]+"
+    - "[M-H2O+H]+"
+    - "[M-2H2O+H]+"
+    - "[M+Na]+"
+    - "[M+K]+"
+    - "[M-H]-"
+    - "[M-H2O-H]-"
+    - "[M+CH2O2-H]-"
+    - "[M+Cl]-"
+  max_spectra_per_molecule: 16
+  scenarios:
+    # Sensitivity weights for blended CV reporting across unknown Class 1/2/3 mix
+    balanced: {class1: 0.35, class2: 0.45, class3: 0.20}
+    hard_novel: {class1: 0.20, class2: 0.45, class3: 0.35}
+    library_heavy: {class1: 0.50, class2: 0.35, class3: 0.15}

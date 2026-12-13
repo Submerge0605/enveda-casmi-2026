@@ -1,0 +1,114 @@
+{
+  "Class1_CrossLib": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.7830048581519549,
+      "recall1": 0.69,
+      "recall5": 0.9075,
+      "recall25": 0.9875,
+      "sec_per_mol": 0.2003
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.8938726399331662,
+      "recall1": 0.832,
+      "recall5": 0.968,
+      "recall25": 1.0
+    }
+  },
+  "Class2_MassOnly": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.3235927934960636,
+      "recall1": 0.1625,
+      "recall5": 0.5225,
+      "recall25": 0.8575,
+      "sec_per_mol": 0.0113
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.295608724783988,
+      "recall1": 0.132,
+      "recall5": 0.496,
+      "recall25": 0.86
+    }
+  },
+  "Class2_+NPX_OOF": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.3850508761250416,
+      "recall1": 0.195,
+      "recall5": 0.6225,
+      "recall25": 0.97,
+      "sec_per_mol": 0.0062
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.35558987870328024,
+      "recall1": 0.164,
+      "recall5": 0.596,
+      "recall25": 0.98
+    }
+  },
+  "Class2_+NPX+IsomerPhys": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.47415721054616183,
+      "recall1": 0.285,
+      "recall5": 0.7525,
+      "recall25": 0.97,
+      "sec_per_mol": 0.0318
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.432667351059673,
+      "recall1": 0.236,
+      "recall5": 0.708,
+      "recall25": 0.98
+    }
+  },
+  "Class2_SafetyWithClass3On": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.47180517015664075,
+      "recall1": 0.285,
+      "recall5": 0.7375,
+      "recall25": 0.9675,
+      "sec_per_mol": 0.1636
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.4302659911983442,
+      "recall1": 0.236,
+      "recall5": 0.696,
+      "recall25": 0.976
+    }
+  },
+  "Class3_Novel_BiosynthEnum": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.04306665903540903,
+      "recall1": 0.0075,
+      "recall5": 0.1025,
+      "recall25": 0.15,
+      "sec_per_mol": 0.0365
+    },
+    "enveda_np250": {
+      "n_molecules": 250.0,
+      "mrr25": 0.051798962148962145,
+      "recall1": 0.004,
+      "recall5": 0.132,
+      "recall25": 0.204
+    }
+  },
+  "Counterfactual_MassMatchedSwap_Class2": {
+    "all": {
+      "n_molecules": 400.0,
+      "mrr25": 0.44871909694407763,
+      "recall1": 0.2625,
+      "recall5": 0.7025,
+      "recall25": 0.9825
+    },
+    "true_spectrum_delta_mrr25": 0.02544
+  }
+}

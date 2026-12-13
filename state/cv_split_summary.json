@@ -1,0 +1,17 @@
+{
+  "total_train_spectra": 2539608,
+  "unique_orig_inchikey14": 275810,
+  "unique_metric_ik14": 274186,
+  "connected_component_groups": 274185,
+  "tautomer_key_change_rate": 0.015844,
+  "merged_tautomer_twins": 1625,
+  "golden_val_groups": 1750,
+  "enveda_np_val_groups": 250,
+  "fold_group_counts": {
+    "0": 54838,
+    "1": 54838,
+    "2": 54837,
+    "3": 54836,
+    "4": 54836
+  }
+}

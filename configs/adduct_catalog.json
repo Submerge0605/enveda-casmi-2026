@@ -1,0 +1,483 @@
+{
+  "computation_metadata": {
+    "parameters_used": {
+      "ion_mode": "any"
+    }
+  },
+  "ion_mode": "any",
+  "count": 49,
+  "aliases": {
+    "[M+HCOO]-": "[M+FA-H]-",
+    "[M+HCO2]-": "[M+FA-H]-",
+    "[M-H+FA]-": "[M+FA-H]-",
+    "[M+HCOOH-H]-": "[M+FA-H]-",
+    "[M+CH3COO]-": "[M+Hac-H]-",
+    "[M+CH3CO2]-": "[M+Hac-H]-",
+    "[M+OAc]-": "[M+Hac-H]-",
+    "[M-H+CH3COOH]-": "[M+Hac-H]-",
+    "[M+CH3COOH-H]-": "[M+Hac-H]-",
+    "[M+HAc-H]-": "[M+Hac-H]-",
+    "[M+MeOH+H]+": "[M+CH3OH+H]+",
+    "[M-H2O+H]+": "[M+H-H2O]+",
+    "[M-2H2O+H]+": "[M+H-2H2O]+",
+    "[M+H-H4O2]+": "[M+H-2H2O]+",
+    "[M-H-H2O]-": "[M-H2O-H]-",
+    "[M-H+2Na]+": "[M+2Na-H]+",
+    "[M-H+2K]+": "[M+2K-H]+",
+    "[M-2H+Na]-": "[M+Na-2H]-",
+    "[M-2H+K]-": "[M+K-2H]-",
+    "[2M+HCOO]-": "[2M+FA-H]-",
+    "[2M+HCO2]-": "[2M+FA-H]-",
+    "[2M-H+FA]-": "[2M+FA-H]-",
+    "[2M+HCOOH-H]-": "[2M+FA-H]-",
+    "[2M+CH3COO]-": "[2M+Hac-H]-",
+    "[2M+CH3CO2]-": "[2M+Hac-H]-",
+    "[2M+OAc]-": "[2M+Hac-H]-",
+    "[2M-H+CH3COOH]-": "[2M+Hac-H]-",
+    "[2M+CH3COOH-H]-": "[2M+Hac-H]-",
+    "[2M+HAc-H]-": "[2M+Hac-H]-"
+  },
+  "adducts": [
+    {
+      "adduct": "[M+3H]3+",
+      "ion_mode": "positive",
+      "precursor_charge": 3,
+      "mult": 1,
+      "mass_delta": 3.021829356962805,
+      "description": "Triply protonated molecule",
+      "monomer_adduct": "[M+3H]3+"
+    },
+    {
+      "adduct": "[M+2H+Na]3+",
+      "ion_mode": "positive",
+      "precursor_charge": 3,
+      "mult": 1,
+      "mass_delta": 25.003773606732807,
+      "description": "Doubly protonated + sodium (3+)",
+      "monomer_adduct": "[M+2H+Na]3+"
+    },
+    {
+      "adduct": "[M+H+2Na]3+",
+      "ion_mode": "positive",
+      "precursor_charge": 3,
+      "mult": 1,
+      "mass_delta": 46.98571785650281,
+      "description": "Protonated + 2 sodium (3+)",
+      "monomer_adduct": "[M+H+2Na]3+"
+    },
+    {
+      "adduct": "[M+3Na]3+",
+      "ion_mode": "positive",
+      "precursor_charge": 3,
+      "mult": 1,
+      "mass_delta": 68.96766210627281,
+      "description": "Triply sodiated molecule",
+      "monomer_adduct": "[M+3Na]3+"
+    },
+    {
+      "adduct": "[M+2H]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 2.01455290464187,
+      "description": "Doubly protonated molecule",
+      "monomer_adduct": "[M+2H]2+"
+    },
+    {
+      "adduct": "[M+H+NH4]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 19.041102005761868,
+      "description": "Protonated + ammonium (2+)",
+      "monomer_adduct": "[M+H+NH4]2+"
+    },
+    {
+      "adduct": "[M+H+Na]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 23.99649715441187,
+      "description": "Protonated + sodium (2+)",
+      "monomer_adduct": "[M+H+Na]2+"
+    },
+    {
+      "adduct": "[M+H+K]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 39.97043435881187,
+      "description": "Protonated + potassium (2+)",
+      "monomer_adduct": "[M+H+K]2+"
+    },
+    {
+      "adduct": "[M+ACN+2H]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 43.041102005761864,
+      "description": "Acetonitrile + doubly protonated (2+)",
+      "monomer_adduct": "[M+ACN+2H]2+"
+    },
+    {
+      "adduct": "[M+2Na]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 45.97844140418187,
+      "description": "Doubly sodiated molecule",
+      "monomer_adduct": "[M+2Na]2+"
+    },
+    {
+      "adduct": "[M+2ACN+2H]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 84.06765110688187,
+      "description": "2 Acetonitrile + doubly protonated (2+)",
+      "monomer_adduct": "[M+2ACN+2H]2+"
+    },
+    {
+      "adduct": "[M+3ACN+2H]2+",
+      "ion_mode": "positive",
+      "precursor_charge": 2,
+      "mult": 1,
+      "mass_delta": 125.09420020800187,
+      "description": "3 Acetonitrile + doubly protonated (2+)",
+      "monomer_adduct": "[M+3ACN+2H]2+"
+    },
+    {
+      "adduct": "[M+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 1.007276452320935,
+      "description": "Protonated molecule",
+      "monomer_adduct": "[M+H]+"
+    },
+    {
+      "adduct": "[M+NH4]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 18.033825553440934,
+      "description": "Ammonium adduct",
+      "monomer_adduct": "[M+NH4]+"
+    },
+    {
+      "adduct": "[M+Na]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 22.989220702090936,
+      "description": "Sodium adduct",
+      "monomer_adduct": "[M+Na]+"
+    },
+    {
+      "adduct": "[M+CH3OH+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 33.03349120081094,
+      "description": "Methanol + proton adduct",
+      "monomer_adduct": "[M+CH3OH+H]+"
+    },
+    {
+      "adduct": "[M+K]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 38.963157906490935,
+      "description": "Potassium adduct",
+      "monomer_adduct": "[M+K]+"
+    },
+    {
+      "adduct": "[M+ACN+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 42.033825553440934,
+      "description": "Acetonitrile + proton adduct",
+      "monomer_adduct": "[M+ACN+H]+"
+    },
+    {
+      "adduct": "[M+2Na-H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 44.971164951860935,
+      "description": "Disodium minus proton",
+      "monomer_adduct": "[M+2Na-H]+"
+    },
+    {
+      "adduct": "[M+IsoProp+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 61.06479132973094,
+      "description": "Isopropanol + proton adduct",
+      "monomer_adduct": "[M+IsoProp+H]+"
+    },
+    {
+      "adduct": "[M+ACN+Na]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 64.01576980321093,
+      "description": "Acetonitrile + sodium adduct",
+      "monomer_adduct": "[M+ACN+Na]+"
+    },
+    {
+      "adduct": "[M+2K-H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 76.91903936066093,
+      "description": "Dipotassium minus proton",
+      "monomer_adduct": "[M+2K-H]+"
+    },
+    {
+      "adduct": "[M+DMSO+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 79.02121243967093,
+      "description": "DMSO + proton adduct",
+      "monomer_adduct": "[M+DMSO+H]+"
+    },
+    {
+      "adduct": "[M+2ACN+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": 83.06037465456093,
+      "description": "2 Acetonitrile + proton",
+      "monomer_adduct": "[M+2ACN+H]+"
+    },
+    {
+      "adduct": "[2M+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 2,
+      "mass_delta": 1.007276452320935,
+      "description": "Protonated dimer",
+      "monomer_adduct": "[M+H]+"
+    },
+    {
+      "adduct": "[2M+NH4]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 2,
+      "mass_delta": 18.033825553440934,
+      "description": "Ammonium dimer",
+      "monomer_adduct": "[M+NH4]+"
+    },
+    {
+      "adduct": "[2M+Na]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 2,
+      "mass_delta": 22.989220702090936,
+      "description": "Sodiated dimer",
+      "monomer_adduct": "[M+Na]+"
+    },
+    {
+      "adduct": "[2M+K]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 2,
+      "mass_delta": 38.963157906490935,
+      "description": "Potassiated dimer",
+      "monomer_adduct": "[M+K]+"
+    },
+    {
+      "adduct": "[2M+ACN+H]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 2,
+      "mass_delta": 42.033825553440934,
+      "description": "Acetonitrile + proton dimer",
+      "monomer_adduct": "[M+ACN+H]+"
+    },
+    {
+      "adduct": "[2M+ACN+Na]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 2,
+      "mass_delta": 64.01576980321093,
+      "description": "Acetonitrile + sodium dimer",
+      "monomer_adduct": "[M+ACN+Na]+"
+    },
+    {
+      "adduct": "[M+H-H2O]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": -17.003288231709067,
+      "description": "Protonated molecule after in-source loss of one water (not in the Fiehn table)",
+      "monomer_adduct": "[M+H-H2O]+"
+    },
+    {
+      "adduct": "[M+H-2H2O]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": -35.013852915739065,
+      "description": "Protonated molecule after in-source loss of two waters (not in the Fiehn table)",
+      "monomer_adduct": "[M+H-2H2O]+"
+    },
+    {
+      "adduct": "[M]+",
+      "ion_mode": "positive",
+      "precursor_charge": 1,
+      "mult": 1,
+      "mass_delta": -0.000548579909065,
+      "description": "Radical cation M+\u2022 or intrinsically charged cation (e.g. quaternary ammonium; M = mass of its elemental formula as a neutral); m/z = M - m_e (not in the Fiehn table)",
+      "monomer_adduct": "[M]+"
+    },
+    {
+      "adduct": "[M-3H]3-",
+      "ion_mode": "negative",
+      "precursor_charge": -3,
+      "mult": 1,
+      "mass_delta": -3.021829356962805,
+      "description": "Triply deprotonated molecule",
+      "monomer_adduct": "[M-3H]3-"
+    },
+    {
+      "adduct": "[M-2H]2-",
+      "ion_mode": "negative",
+      "precursor_charge": -2,
+      "mult": 1,
+      "mass_delta": -2.01455290464187,
+      "description": "Doubly deprotonated molecule",
+      "monomer_adduct": "[M-2H]2-"
+    },
+    {
+      "adduct": "[M-H2O-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": -19.017841136350935,
+      "description": "In-source water loss + deprotonation",
+      "monomer_adduct": "[M-H2O-H]-"
+    },
+    {
+      "adduct": "[M-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": -1.007276452320935,
+      "description": "Deprotonated molecule",
+      "monomer_adduct": "[M-H]-"
+    },
+    {
+      "adduct": "[M+Na-2H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 20.974667797449065,
+      "description": "Sodium di-deprotonated",
+      "monomer_adduct": "[M+Na-2H]-"
+    },
+    {
+      "adduct": "[M+Cl]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 34.96940126190906,
+      "description": "Chloride adduct",
+      "monomer_adduct": "[M+Cl]-"
+    },
+    {
+      "adduct": "[M+K-2H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 36.94860500184907,
+      "description": "Potassium di-deprotonated",
+      "monomer_adduct": "[M+K-2H]-"
+    },
+    {
+      "adduct": "[M+FA-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 44.99820285127906,
+      "description": "Formate adduct ([M+HCOO]-)",
+      "monomer_adduct": "[M+FA-H]-"
+    },
+    {
+      "adduct": "[M+Hac-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 59.013852915739065,
+      "description": "Acetate adduct ([M+CH3COO]-)",
+      "monomer_adduct": "[M+Hac-H]-"
+    },
+    {
+      "adduct": "[M+Br]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 78.91888617990907,
+      "description": "Bromide adduct",
+      "monomer_adduct": "[M+Br]-"
+    },
+    {
+      "adduct": "[M+TFA-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 112.98558730723907,
+      "description": "Trifluoroacetate adduct",
+      "monomer_adduct": "[M+TFA-H]-"
+    },
+    {
+      "adduct": "[2M-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 2,
+      "mass_delta": -1.007276452320935,
+      "description": "Deprotonated dimer",
+      "monomer_adduct": "[M-H]-"
+    },
+    {
+      "adduct": "[2M+FA-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 2,
+      "mass_delta": 44.99820285127906,
+      "description": "Formate-adducted dimer",
+      "monomer_adduct": "[M+FA-H]-"
+    },
+    {
+      "adduct": "[2M+Hac-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 2,
+      "mass_delta": 59.013852915739065,
+      "description": "Acetate-adducted dimer",
+      "monomer_adduct": "[M+Hac-H]-"
+    },
+    {
+      "adduct": "[3M-H]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 3,
+      "mass_delta": -1.007276452320935,
+      "description": "Deprotonated trimer",
+      "monomer_adduct": "[M-H]-"
+    },
+    {
+      "adduct": "[M]-",
+      "ion_mode": "negative",
+      "precursor_charge": -1,
+      "mult": 1,
+      "mass_delta": 0.000548579909065,
+      "description": "Radical anion M-\u2022; m/z = M + m_e (not in the Fiehn table)",
+      "monomer_adduct": "[M]-"
+    }
+  ]
+}
