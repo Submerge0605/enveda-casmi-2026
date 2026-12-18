@@ -1,13 +1,13 @@
-# Enveda CASMI 2026 — Clean-Room MIT Solution (Kaggle Silver Medal, #221 / 7,425)
+# Enveda CASMI 2026 — Clean-Room MIT Solution (Kaggle Silver Medal, #218 / 7,275)
 
 100% original MIT-licensed clean-room codebase (**Zero NIST**, **71/71 pytest passing**, **86 Python files / 19,634 LOC**) for the Kaggle **Enveda CASMI 2026 - Molecule ID From Mass Spectra** competition.
 
-## Final Competition Result (Private Leaderboard)
+## Final Competition Result (Finalized Private Leaderboard)
 
-- **Kaggle Silver Medal — Private LB Rank `#221 / 7,425` (Top `2.98%`, `+4,444` ranks surge from Public `#4,665`)** *(preliminary Private LB pending final host verification)*.
-- **Selected Private Score**: **`0.387`** (`v20-gpu`, Public `0.417`, SMARTS chemical stability filter `323 -> 4`) and **`0.386`** (`v18b-gpu`, Public `0.423`), outperforming the Public LB #1 (`0.595 -> 0.386`, `#253`) and Public LB #3 (`0.582 -> 0.386`, `#238`) teams on the 69% unseen Private test set.
-- **Best Unselected Private Model**: **`0.389`** (`v13-gpu`, Public `0.401`, only `-0.012` Public-to-Private gap, equivalent to ~`#193`), confirming the strong generalization of our `2-CE` inverted index, omni-adduct network, and clean natural-product prior.
-- **Official Private Medal Context**: `#1 = 0.509 (+2,452)` · Gold `#24 = 0.433` · **Ours `#221 = 0.387` (Silver)** · Silver `#371 = 0.382` · Bronze `#742 = 0.374`.
+- **Kaggle Silver Medal — Finalized Private LB Rank `#218 / 7,275` (Top `3.0%`, `+4,327` ranks surge from Public `#4,545`)** *(verified & finalized official standings)*.
+- **Selected Private Score**: **`0.387`** (`v20-gpu`, Public `0.417`, SMARTS chemical stability filter `323 -> 4`) and **`0.386`** (`v18b-gpu`, Public `0.423`), outperforming the Public LB #1 (`0.595 -> 0.386`, `#245`) and Public LB #3 (`0.582 -> 0.386`, `#233`) teams on the 69% unseen Private test set.
+- **Best Unselected Private Model**: **`0.389`** (`v13-gpu`, Public `0.401`, only `-0.012` Public-to-Private gap, equivalent to ~`#190`), confirming the strong generalization of our `2-CE` inverted index, omni-adduct network, and clean natural-product prior.
+- **Official Finalized Medal Context**: `#1 = 0.509 (+2,378)` · Gold `#24 = 0.433` · **Ours `#218 = 0.387` (Silver)** · Silver `#363 = 0.381` · Bronze `#727 = 0.374`.
 
 ## Technical Highlights
 
